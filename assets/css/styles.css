@@ -1,0 +1,283 @@
+/* Reset y Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #fafafa;
+    --card-bg: #f3f3f3;
+    --text-color: #111111;
+    --muted-color: #666666;
+    --accent-color: #10b981;
+    --border-color: #e5e5e5;
+    --font-main: 'Instrument Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Layout Principal */
+.site-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Navegación */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.nav-links a {
+    color: var(--muted-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-color);
+}
+
+.nav-links a.active {
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 2px;
+}
+
+.header-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted-color);
+}
+
+/* Main Wrapper */
+.site-content {
+    flex: 1;
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted-color);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Home Layout (Grilla de 2 columnas) */
+.home-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* Sidebar Izquierda */
+.sub-heading {
+    font-family: var(--font-mono);
+    color: var(--muted-color);
+    font-size: 0.85rem;
+}
+
+.main-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0.5rem 0 1rem 0;
+    letter-spacing: -0.02em;
+}
+
+.bio-text {
+    color: var(--muted-color);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Menú de Secciones */
+.sections-title {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.sections-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.sections-menu a {
+    text-decoration: none;
+    color: var(--muted-color);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    display: flex;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+
+.sections-menu a:hover,
+.sections-menu a.active {
+    color: var(--text-color);
+}
+
+.sections-menu .nav-name {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* Widgets Columna Derecha */
+.home-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.widget-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+/* Tarjeta Perfil */
+.profile-card {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #ddd;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-header h2 {
+    font-size: 1.1rem;
+}
+
+.user-handle {
+    font-size: 0.85rem;
+    color: var(--muted-color);
+    font-weight: 400;
+}
+
+.status-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: #e5e5e5;
+}
+
+.status-quote {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 0.2rem;
+}
+
+.since-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-color);
+}
+
+/* Fila Doble */
+.widgets-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+.widget-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-color);
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.activity-status {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.widget-subtext {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-color);
+}
+
+/* GitHub & Spotify Placeholders */
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.widget-link {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.github-placeholder {
+    margin-top: 1rem;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 6px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted-color);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4rem;
+}
