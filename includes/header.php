@@ -26,12 +26,12 @@ $pageTitle = $pageTitle ?? 'Portafolio';
             </a>
 
             <nav class="nav-links">
-                <a href="index.php" class="<?php echo ($currentPage == 'index') ? 'active' : ''; ?>"><span class="nav-num">00.</span> index</a>
-                <a href="profile.php" class="<?php echo ($currentPage == 'profile') ? 'active' : ''; ?>"><span class="nav-num">01.</span> profile</a>
-                <a href="work.php" class="<?php echo ($currentPage == 'work') ? 'active' : ''; ?>"><span class="nav-num">02.</span> work</a>
-                <a href="toolkit.php" class="<?php echo ($currentPage == 'toolkit') ? 'active' : ''; ?>"><span class="nav-num">03.</span> toolkit</a>
-                <a href="guestbook.php" class="<?php echo ($currentPage == 'guestbook') ? 'active' : ''; ?>"><span class="nav-num">04.</span> guestbook</a>
-                <a href="cd-archive.php" class="<?php echo ($currentPage == 'cd-archive') ? 'active' : ''; ?>"><span class="nav-num">05.</span> cd archive</a>
+                <a href="index.php" class="<?php echo ($currentPage == 'index') ? 'active' : ''; ?>">index</a>
+                <a href="profile.php" class="<?php echo ($currentPage == 'profile') ? 'active' : ''; ?>">profile</a>
+                <a href="work.php" class="<?php echo ($currentPage == 'work') ? 'active' : ''; ?>">work</a>
+                <a href="toolkit.php" class="<?php echo ($currentPage == 'toolkit') ? 'active' : ''; ?>">toolkit</a>
+                <a href="guestbook.php" class="<?php echo ($currentPage == 'guestbook') ? 'active' : ''; ?>">guestbook</a>
+                <a href="cd-archive.php" class="<?php echo ($currentPage == 'cd-archive') ? 'active' : ''; ?>">cd archive</a>
             </nav>
 
             <div class="header-status">

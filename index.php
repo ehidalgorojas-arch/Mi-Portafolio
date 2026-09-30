@@ -4,40 +4,84 @@ $currentPage = "index";
 include 'includes/header.php';
 ?>
 
-<!-- Tarjeta de Perfil Hero Superior -->
-<section class="profile-hero-card">
-    <div class="avatar-wrapper">
-        <img src="assets/img/avatar.png" alt="Avatar" class="profile-avatar">
-        <span class="status-dot dnd" title="Do Not Disturb"></span>
-    </div>
-    
-    <div class="profile-hero-info">
-        <div class="profile-top-row">
-            <div class="identity">
-                <h1 class="user-name">tu_nombre</h1>
-                <span class="user-handle">@tu_usuario</span>
-            </div>
-            <span class="status-badge">dnd</span>
-        </div>
+<div class="bento-container">
 
-        <p class="profile-tagline">1.º DAW Student & Backend Developer</p>
-
-        <p class="profile-bio">
-            Enfocado en la lógica de negocio con Java y PHP, diseño de bases de datos relacionales en MySQL (consultas, triggers, procedimientos) y control de versiones con Git.
+    <!-- Módulo Top Izquierda: Home + Menú de Secciones (5 Columnas) -->
+    <article class="bento-card col-5">
+        <span class="card-tag">home</span>
+        <h1 class="brand-title">tu_alias</h1>
+        <p class="brand-bio">
+            Estudiante de 1.º de DAW de 20 años y desarrollador independiente. Creo herramientas web, interfaces y software relacional.
         </p>
 
-        <div class="profile-meta-footer">
-            <span class="meta-item">📍 España</span>
-            <span class="meta-item">📅 Member since 2026</span>
+        <div class="sections-wrapper">
+            <span class="sections-title">sections</span>
+            <nav class="sections-links">
+                <a href="index.php" class="active">
+                    <span class="sec-name">index</span>
+                    <span class="sec-desc">— home </span>
+                </a>
+                <a href="profile.php">
+                    <span class="sec-name">profile</span>
+                    <span class="sec-desc">— about </span>
+                </a>
+                <a href="work.php">
+                    <span class="sec-name">work</span>
+                    <span class="sec-desc">— projects </span>
+                </a>
+                <a href="toolkit.php">
+                    <span class="sec-name">toolkit</span>
+                    <span class="sec-desc">— stack </span>
+                </a>
+                <a href="guestbook.php">
+                    <span class="sec-name">guestbook</span>
+                    <span class="sec-desc">— messages </span>
+                </a>
+                <a href="cd-archive.php">
+                    <span class="sec-name">cd archive</span>
+                    <span class="sec-desc">— collection </span>
+                </a>
+                <a href="#socials">
+                    <span class="sec-name">socials</span>
+                    <span class="sec-desc">— links </span>
+                </a>
+            </nav>
         </div>
-    </div>
-</section>
+    </article>
 
-<!-- Grilla Principal (Bento Grid) -->
-<section class="bento-grid">
+    <!-- Módulo Top Derecha: Perfil, Avatar & Estado (7 Columnas) -->
+    <article class="bento-card col-7 profile-bento-card">
+        <div class="profile-header-bento">
+            <div class="avatar-wrapper">
+                <img src="assets/img/avatar.png" alt="Avatar" class="profile-avatar">
+                <span class="status-dot dnd" title="Do Not Disturb"></span>
+            </div>
+            
+            <div class="profile-meta-top">
+                <div class="name-row">
+                    <h2>tu_nombre</h2>
+                    <span class="user-handle">@tu_usuario</span>
+                    <span class="status-badge">dnd</span>
+                </div>
+                <span class="profile-role">1.º DAW Student & Backend Developer</span>
+            </div>
+        </div>
 
-    <!-- Bloque 1: Public Development Log (GitHub Contributions) -->
-    <article class="bento-card card-wide github-card">
+        <div class="profile-body-bento">
+            <p>
+                Enfocado en la lógica de negocio con Java y PHP, diseño de bases de datos relacionales en MySQL (consultas, triggers, procedimientos) y control de versiones con Git.
+            </p>
+        </div>
+
+        <div class="profile-footer-bento">
+            <span>📍 España</span>
+            <span>📅 Member since 2026</span>
+            <span>⚡ VS Code Active</span>
+        </div>
+    </article>
+
+    <!-- Módulo Central: Public Development Log / GitHub (12 Columnas) -->
+    <article class="bento-card col-12 github-card">
         <div class="card-header-flex">
             <span class="card-tag">public development log</span>
             <a href="https://github.com" target="_blank" class="github-link">@github ↗</a>
@@ -45,7 +89,6 @@ include 'includes/header.php';
         
         <h2 class="card-title-lg">github contributions</h2>
 
-        <!-- Cuadrícula de contribuciones simulación GitHub -->
         <div class="github-graph-container">
             <div class="graph-months">
                 <span>Oct</span><span>Nov</span><span>Dic</span><span>Ene</span>
@@ -54,7 +97,6 @@ include 'includes/header.php';
             </div>
             <div class="graph-grid">
                 <?php 
-                // Genera una matriz visual con intensidades de verde
                 for ($i = 0; $i < 96; $i++): 
                     $rand = rand(0, 10);
                     $levelClass = '';
@@ -69,8 +111,8 @@ include 'includes/header.php';
         </div>
     </article>
 
-    <!-- Bloque 2: Core Stack -->
-    <article class="bento-card">
+    <!-- Módulo Inferior Izquierda: Core Stack (6 Columnas) -->
+    <article class="bento-card col-6">
         <span class="card-tag">01 / CORE STACK</span>
         <h3>Tecnologías clave</h3>
         <ul class="stack-list">
@@ -81,20 +123,20 @@ include 'includes/header.php';
         </ul>
     </article>
 
-    <!-- Bloque 3: Proyecto Destacado -->
-    <article class="bento-card">
+    <!-- Módulo Inferior Derecha: Proyecto Destacado (6 Columnas) -->
+    <article class="bento-card col-6">
         <span class="card-tag">02 / DESTACADO</span>
         <h3>Federación Deportiva</h3>
         <p>
-            Sistema integral con app Java Swing conectada simultáneamente a un portal web en PHP/MySQL para gestión de partidos, clasificaciones y permisos.
+            Sistema integral con app Java Swing conectada a portal web en PHP/MySQL para gestión de partidos.
         </p>
         <div class="card-action">
-            <a href="work.php" class="link-arrow">Ver todos los proyectos ↗</a>
+            <a href="work.php" class="link-arrow">Ver proyectos ↗</a>
         </div>
     </article>
 
-    <!-- Bloque 4: Guestbook CTA -->
-    <article class="bento-card card-wide">
+    <!-- Módulo Banner Final: Guestbook (12 Columnas) -->
+    <article class="bento-card col-12 guestbook-card">
         <span class="card-tag">03 / INTERACCIÓN</span>
         <div class="guestbook-banner">
             <div>
@@ -105,6 +147,6 @@ include 'includes/header.php';
         </div>
     </article>
 
-</section>
+</div>
 
 <?php include 'includes/footer.php'; ?>
