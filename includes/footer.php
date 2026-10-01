@@ -8,6 +8,11 @@
                 <span class="footer-copy">© <?php echo date('Y'); ?> — Construido desde cero</span>
             </div>
         </footer>
-    </div> <!-- Fin de .site-container -->
+    </div>
+    <script src="assets/js/main.js?v=<?php echo time(); ?>"></script>
+    <script src="assets/js/spotify.js?v=<?php echo time(); ?>"></script>
+    <script src="assets/js/cd-archive.js?v=<?php echo time(); ?>"></script>
+</body>
+</html>
 </body>
 </html>

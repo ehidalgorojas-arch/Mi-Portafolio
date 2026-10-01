@@ -1,3 +1,11 @@
+
+/* 
+    Estilos CSS para el Portafolio Personal
+    Autor: [Papupue]
+    Fecha: 2026-10-01
+    Descripción: Este archivo contiene los estilos principales para el portafolio personal, incluyendo la estructura de la página, tarjetas de contenido, y elementos interactivos.
+*/
+/* Estílos específicos para header, footer e index.php  */
 /* Reset & Variables */
 * {
     margin: 0;
@@ -413,3 +421,1326 @@ body {
         grid-column: span 12;
     }
 }   
+
+/* 
+   ESTILOS PROFILE (LAYOUT STICKY MINIMALISTA)
+    */
+
+/* Layout general de 2 columnas */
+.profile-sticky-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 4.5rem;
+    align-items: start; /* IMPRESCINDIBLE: permite que la barra izquierda no se estire */
+    padding-top: 1.5rem;
+}
+
+/* Columna Izquierda Fija / Estática */
+.profile-sticky-sidebar {
+    position: sticky;
+    top: 2.5rem; /* Separación con la parte superior de la pantalla al hacer scroll */
+    align-self: start;
+}
+
+.mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+.profile-sticky-title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 1.2rem;
+}
+
+.profile-sticky-bio {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+/* Columna Derecha Desplazable */
+.profile-scroll-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+}
+
+.profile-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.thesis-title {
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-top: 0.2rem;
+}
+
+.accent-green {
+    color: var(--accent);
+}
+
+.block-divider {
+    height: 1px;
+    background-color: var(--border);
+    margin: 1.8rem 0 1.5rem 0;
+}
+
+.section-lead-text {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 680px;
+}
+
+/* Texto en 2 Columnas estilo periódico */
+.background-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 0.4rem;
+}
+
+.background-columns p {
+    font-size: 0.92rem;
+    color: #444444;
+    line-height: 1.65;
+}
+
+/* Fila de enfoques / Intereses */
+.focus-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+}
+
+.focus-item {
+    font-size: 0.88rem;
+}
+
+.focus-label {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    margin-right: 0.3rem;
+}
+
+.focus-val {
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+/* Timeline Minimalista */
+.block-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mono-label.muted {
+    opacity: 0.6;
+}
+
+.timeline-minimal {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.timeline-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 1.2rem;
+}
+
+.time-year {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.time-details h4 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.time-details p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* Adaptabilidad a dispositivos móviles */
+@media (max-width: 850px) {
+    .profile-sticky-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .profile-sticky-sidebar {
+        position: static; /* En móvil deja de ser sticky y pasa arriba */
+    }
+
+    .background-columns,
+    .focus-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*  
+   ESTILOS EXCLUSIVOS PARA WORK.PHP */
+
+.work-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-top: 1rem;
+}
+
+/* Encabezado */
+.work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem;
+    gap: 2rem;
+}
+
+.work-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-top: 0.2rem;
+}
+
+.work-description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 460px;
+    line-height: 1.55;
+}
+
+/* Proyecto Destacado */
+.work-featured-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2.2rem;
+    position: relative;
+    transition: border-color 0.2s ease;
+}
+
+.work-featured-card:hover {
+    border-color: var(--border-hover);
+}
+
+.featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 2rem;
+    background-color: var(--text-main);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+}
+
+.featured-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-top: 0.5rem;
+}
+
+.work-tech-tag {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.featured-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+}
+
+.featured-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 680px;
+    margin-bottom: 1.2rem;
+}
+
+.featured-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+/* Etiquetas generales */
+.work-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag-item {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background-color: #f3f3f3;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+/* Estados de Proyecto */
+.project-status {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+.project-status.completed {
+    color: var(--accent);
+}
+
+.project-status.in-progress {
+    color: #f59e0b; /* Naranja/Ámbar */
+}
+
+.project-status.planned {
+    color: var(--text-muted);
+}
+
+.work-link-btn {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    background-color: var(--text-main);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.6rem 1.1rem;
+    border-radius: 6px;
+    transition: opacity 0.2s;
+}
+
+.work-link-btn:hover {
+    opacity: 0.85;
+}
+
+/* Rejilla de Proyectos */
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.work-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+    transition: border-color 0.2s ease;
+}
+
+.work-card:hover {
+    border-color: var(--border-hover);
+}
+
+.card-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.work-cat {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.card-work-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.card-work-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.card-work-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed var(--border);
+    padding-top: 1rem;
+}
+
+.work-link-icon {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Responsive para Work */
+@media (max-width: 850px) {
+    .work-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .featured-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .featured-actions {
+        align-items: flex-start;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ESTILOS EXCLUSIVOS PARA TOOLKIT.PHP */
+
+.toolkit-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-top: 1rem;
+}
+
+/* Header de Toolkit */
+.toolkit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem;
+    gap: 2rem;
+}
+
+.toolkit-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-top: 0.2rem;
+}
+
+.toolkit-description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 460px;
+    line-height: 1.55;
+}
+
+/* Grid de Toolkit */
+.toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.toolkit-col-12 { grid-column: span 12; }
+.toolkit-col-6  { grid-column: span 6; }
+.toolkit-col-4  { grid-column: span 4; }
+
+/* Tarjetas */
+.toolkit-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.toolkit-card:hover {
+    border-color: var(--border-hover);
+}
+
+.toolkit-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.toolkit-card-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+/* Lista de tecnologías con detalles */
+.toolkit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.toolkit-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.6rem;
+}
+
+.toolkit-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.tech-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.tech-sub {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+/* Badges de Skill */
+.skill-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.skill-badge.primary {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.skill-badge.secondary {
+    background-color: #f3f3f3;
+    color: var(--text-main);
+}
+
+.skill-badge.tag {
+    background-color: #f3f3f3;
+    color: var(--text-muted);
+}
+
+/* Lista simple de texto */
+.toolkit-simple-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0.3rem;
+}
+
+.toolkit-simple-list li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.5rem;
+}
+
+.toolkit-simple-list li:last-child {
+    border-bottom: none;
+}
+
+.toolkit-simple-list strong {
+    color: var(--text-main);
+}
+
+/* Responsive para Toolkit */
+@media (max-width: 850px) {
+    .toolkit-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toolkit-col-6,
+    .toolkit-col-4 {
+        grid-column: span 12;
+    }
+
+    .toolkit-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+    }
+}
+
+/*
+   ESTILOS EXCLUSIVOS PARA GUESTBOOK.PHP
+   */
+
+.guestbook-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-top: 1rem;
+}
+
+/* Header */
+.guestbook-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem;
+    gap: 2rem;
+}
+
+.guestbook-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-top: 0.2rem;
+}
+
+.guestbook-description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 460px;
+    line-height: 1.55;
+}
+
+/* Layout Principal */
+.guestbook-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* Formulario Card (Izquierda) */
+.guestbook-form-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: sticky;
+    top: 2rem;
+}
+
+.guestbook-form-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.gb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.form-label .required {
+    color: #ef4444;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    transition: border-color 0.2s ease, outline 0.2s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--text-main);
+}
+
+.gb-submit-btn {
+    background-color: var(--text-main);
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.gb-submit-btn:hover {
+    opacity: 0.88;
+}
+
+/* Alertas */
+.gb-alert {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 6px;
+}
+
+.gb-alert.success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.gb-alert.error {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Lista de Firmas (Derecha) */
+.guestbook-entries-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.entries-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.8rem;
+}
+
+.entries-count {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.gb-cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.gb-entry-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: border-color 0.2s ease;
+}
+
+.gb-entry-card:hover {
+    border-color: var(--border-hover);
+}
+
+.entry-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.entry-author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.author-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.author-handle {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+}
+
+.entry-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.entry-body {
+    font-size: 0.92rem;
+    color: #333333;
+    line-height: 1.6;
+}
+
+.gb-empty-state {
+    padding: 3rem;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Responsive para Guestbook */
+@media (max-width: 850px) {
+    .guestbook-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .guestbook-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .guestbook-form-card {
+        position: static;
+    }
+}
+
+/* 
+   ESTILOS EXCLUSIVOS PARA CD-ARCHIVE.PHP */
+
+.cd-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    padding-top: 1rem;
+}
+
+/* Layout Hero Asimétrico */
+.cd-hero {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+.cd-hero-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-right: 1rem;
+}
+
+.cd-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 0.2rem 0 0.8rem 0;
+}
+
+.cd-description {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 1.2rem;
+}
+
+.cd-format-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: block;
+}
+
+/* Ledger / Métricas Izquierda */
+.cd-ledger {
+    border-top: 1px solid var(--border);
+    padding-top: 1.2rem;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.cd-ledger-counts {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.count-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+}
+
+.count-num {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.count-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.cd-browse-link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.cd-browse-link:hover {
+    color: var(--text-main);
+}
+
+/* Módulo Visual (Fondo Gris + Cascada) */
+.cd-visual-box {
+    background-color: #f4f4f4;
+    border-radius: 12px;
+    height: 100%;
+    min-height: 340px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.visual-badge-top {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+}
+
+.visual-badge-bottom {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background-color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+
+/* Efecto de imágenes en cascada */
+.cd-stack {
+    position: relative;
+    width: 240px;
+    height: 240px;
+}
+
+.stack-img {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+}
+
+.stack-1 { top: -10px; left: -10px; transform: rotate(-5deg); z-index: 1; }
+.stack-2 { top: 35px; left: 10px; transform: rotate(2deg); z-index: 3; }
+.stack-3 { top: 75px; left: 80px; transform: rotate(-4deg); z-index: 2; }
+
+/* Controles, Búsqueda y Pestañas */
+.cd-controls-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cd-search-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 500px;
+}
+
+.cd-search-input {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 0;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.cd-search-input:focus {
+    outline: none;
+    border-bottom-color: var(--text-main);
+}
+
+.cd-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    gap: 2rem;
+}
+
+.cd-tabs {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.cd-tab {
+    background: none;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0;
+}
+
+.cd-tab.active {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.cd-tab-link {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.cd-metrics {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.metric-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Rejilla de Álbumes */
+.cd-shelf-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.shelf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.shelf-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.shelf-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+}
+
+.cd-card {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    aspect-ratio: 1 / 1;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cd-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+}
+
+.cd-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Responsive para CD Archive */
+@media (max-width: 850px) {
+    .cd-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .cd-controls-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .cd-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 
+   ESTILOS DETALLADOS Y MODAL PARA CD-ARCHIVE */
+
+/* Tarjeta de disco con portada y texto */
+.cd-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    aspect-ratio: auto;
+}
+
+.cd-cover-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #f3f3f3;
+}
+
+.cd-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.cd-card:hover .cd-cover {
+    transform: scale(1.03);
+}
+
+.cd-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cd-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.25;
+}
+
+.cd-card-artist {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.cd-card-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.1rem;
+}
+
+.cd-card-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 0.3rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Modal Emergente (Archive Note) */
+.cd-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.cd-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cd-modal-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    width: 90%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.cd-modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.3rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    z-index: 2;
+}
+
+.cd-modal-close:hover {
+    background-color: #f3f3f3;
+}
+
+.cd-modal-left {
+    aspect-ratio: 1 / 1;
+    background-color: #f3f3f3;
+}
+
+.cd-modal-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cd-modal-right {
+    padding: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cd-modal-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-top: 0.3rem;
+}
+
+.cd-modal-artist {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+}
+
+.cd-modal-rating {
+    color: #ef4444; /* Rojo como en tu captura de referencia */
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+.cd-modal-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.5rem 0 1rem 0;
+}
+
+.cd-modal-note {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Responsive Modal */
+@media (max-width: 700px) {
+    .cd-modal-card {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .cd-modal-left {
+        max-height: 250px;
+    }
+}
