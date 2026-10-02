@@ -9,9 +9,9 @@ include 'includes/header.php';
     <!-- Módulo Top Izquierda: Home + Menú de Secciones (5 Columnas) -->
     <article class="bento-card col-5">
         <span class="card-tag">home</span>
-        <h1 class="brand-title">tu_alias</h1>
+        <h1 class="brand-title">PuruR_In</h1>
         <p class="brand-bio">
-            Estudiante de 1.º de DAW de 20 años y desarrollador independiente. Creo herramientas web, interfaces y software relacional.
+            20-year-old Web Development student and independent developer. I build web tools, user interfaces, and relational software.
         </p>
 
         <div class="sections-wrapper">
@@ -56,27 +56,57 @@ include 'includes/header.php';
                 <img src="assets/img/avatar.png" alt="Avatar" class="profile-avatar">
                 <span class="status-dot dnd" title="Do Not Disturb"></span>
             </div>
-            
+
             <div class="profile-meta-top">
                 <div class="name-row">
-                    <h2>tu_nombre</h2>
-                    <span class="user-handle">@tu_usuario</span>
+                    <h2>PuruR_In</h2>
+                    <span class="user-handle">@purur_in</span>
                     <span class="status-badge">dnd</span>
                 </div>
-                <span class="profile-role">1.º DAW Student & Backend Developer</span>
+                <span class="profile-role">DAW Student & Backend Developer</span>
             </div>
         </div>
 
         <div class="profile-body-bento">
             <p>
-                Enfocado en la lógica de negocio con Java y PHP, diseño de bases de datos relacionales en MySQL (consultas, triggers, procedimientos) y control de versiones con Git.
+                Focused on business logic using Java and PHP, relational database design with MySQL (queries, triggers, and stored procedures), and version control with Git.
+            </p>
+            <p>
+                (For now.)
             </p>
         </div>
 
         <div class="profile-footer-bento">
-            <span>📍 España</span>
+            <span>📍 Spain</span>
             <span>📅 Member since 2026</span>
-            <span>⚡ VS Code Active</span>
+            <span>⚡ VS / Eclipse </span>
+        </div>
+    </article>
+
+    <!-- Módulo Spotify Live / Quiet (12 Columnas en el Bento) -->
+    <article class="bento-card col-12 spotify-bento-card">
+        <div id="spotify-widget" class="spotify-card quiet">
+            <div class="spotify-cover-quiet">
+                <span>spotify<br>quiet</span>
+            </div>
+            <div class="spotify-content">
+                <div class="spotify-header">
+                    <span class="spotify-badge muted">● live on spotify</span>
+                    <a href="https://spotify.com" target="_blank" class="spotify-link-icon">↗</a>
+                </div>
+                
+                <h3 class="spotify-title">not listening</h3>
+                <p class="spotify-artist">nothing is playing</p>
+                <p class="spotify-subtext">spotify activity will appear here</p>
+
+                <div class="spotify-timeline">
+                    <div class="spotify-line"></div>
+                    <div class="spotify-times">
+                        <span>--:--</span>
+                        <span>--:--</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </article>
 
@@ -86,7 +116,7 @@ include 'includes/header.php';
             <span class="card-tag">public development log</span>
             <a href="https://github.com" target="_blank" class="github-link">@github ↗</a>
         </div>
-        
+
         <h2 class="card-title-lg">github contributions</h2>
 
         <div class="github-graph-container">
@@ -96,8 +126,8 @@ include 'includes/header.php';
                 <span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span>
             </div>
             <div class="graph-grid">
-                <?php 
-                for ($i = 0; $i < 96; $i++): 
+                <?php
+                for ($i = 0; $i < 96; $i++):
                     $rand = rand(0, 10);
                     $levelClass = '';
                     if ($rand > 8) $levelClass = 'lvl-4';

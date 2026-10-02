@@ -22,7 +22,7 @@ $pageTitle = $pageTitle ?? 'Portafolio';
         <header class="site-header">
             <a href="index.php" class="site-brand">
                 <span class="brand-dot"></span>
-                <span class="brand-name">dev.daw</span>
+                <span class="brand-name">home</span>
             </a>
 
             <nav class="nav-links">
@@ -36,7 +36,7 @@ $pageTitle = $pageTitle ?? 'Portafolio';
 
             <div class="header-status">
                 <span class="status-pulse"></span>
-                <span class="status-text">1.º DAW Student</span>
+                <span class="status-text">Lenguaje</span>
             </div>
         </header>
 
