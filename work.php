@@ -10,23 +10,23 @@ include 'includes/header.php';
     <header class="work-header">
         <div>
             <span class="mono-label">work / 02</span>
-            <h1 class="work-title">proyectos y trabajos</h1>
+            <h1 class="work-title"><?php echo t('wk_title'); ?></h1>
         </div>
         <p class="work-description">
-            Una selección de aplicaciones de escritorio, herramientas web y sistemas de bases de datos desarrollados durante DAW y de forma independiente.
+            <?php echo t('wk_desc'); ?>
         </p>
     </header>
 
     <!-- Proyecto Destacado (Ancho completo) -->
     <article class="work-featured-card">
-        <div class="featured-badge">PROYECTO DESTACADO</div>
+        <div class="featured-badge"><?php echo t('wk_featured_badge'); ?></div>
         
         <div class="featured-content">
             <div class="featured-main-info">
                 <span class="work-tech-tag">Java Swing + PHP + MySQL</span>
-                <h2 class="featured-title">Sistema de Gestión para Federación Deportiva</h2>
+                <h2 class="featured-title"><?php echo t('wk_f_title'); ?></h2>
                 <p class="featured-desc">
-                    Plataforma híbrida compuesta por un cliente de escritorio en Java para árbitros/administradores y una aplicación web en PHP para consulta de clasificaciones, actas y estadísticas en tiempo real.
+                    <?php echo t('wk_f_desc'); ?>
                 </p>
                 
                 <div class="work-tags-list">
@@ -34,13 +34,13 @@ include 'includes/header.php';
                     <span class="tag-item">PHP 8</span>
                     <span class="tag-item">MySQL Triggers</span>
                     <span class="tag-item">JDBC</span>
-                    <span class="tag-item">Arquitectura MVC</span>
+                    <span class="tag-item"><?php echo t('wk_f_tag_mvc'); ?></span>
                 </div>
             </div>
 
             <div class="featured-actions">
-                <span class="project-status completed">● Completado</span>
-                <a href="https://github.com" target="_blank" class="work-link-btn">Ver repositorio ↗</a>
+                <span class="project-status completed">● <?php echo t('wk_completed'); ?></span>
+                <a href="https://github.com" target="_blank" class="work-link-btn"><?php echo t('wk_repo'); ?></a>
             </div>
         </div>
     </article>
@@ -52,12 +52,12 @@ include 'includes/header.php';
         <article class="work-card">
             <div class="card-top-meta">
                 <span class="work-cat">01 / BACKEND & BDD</span>
-                <span class="project-status completed">● Completado</span>
+                <span class="project-status completed">● <?php echo t('wk_completed'); ?></span>
             </div>
             
-            <h3 class="card-work-title">Diseño BDD & Triggers Tienda Online</h3>
+            <h3 class="card-work-title"><?php echo t('wk_p1_title'); ?></h3>
             <p class="card-work-desc">
-                Modelo relacional completo en MySQL con procedimientos almacenados para control de stock, triggers de auditoría y cálculo automático de facturación.
+                <?php echo t('wk_p1_desc'); ?>
             </p>
             
             <div class="card-work-footer">
@@ -73,12 +73,12 @@ include 'includes/header.php';
         <article class="work-card">
             <div class="card-top-meta">
                 <span class="work-cat">02 / JAVA DESKTOP</span>
-                <span class="project-status in-progress">◐ En desarrollo</span>
+                <span class="project-status in-progress">◐ <?php echo t('wk_inprogress'); ?></span>
             </div>
             
-            <h3 class="card-work-title">Gestor de Archivos y Tareas CLI/GUI</h3>
+            <h3 class="card-work-title"><?php echo t('wk_p2_title'); ?></h3>
             <p class="card-work-desc">
-                Herramienta en Java para organización automática de descargas, renombrado masivo de archivos y ejecución de scripts de limpieza en el sistema.
+                <?php echo t('wk_p2_desc'); ?>
             </p>
             
             <div class="card-work-footer">
@@ -94,12 +94,12 @@ include 'includes/header.php';
         <article class="work-card">
             <div class="card-top-meta">
                 <span class="work-cat">03 / WEB INTERFACE</span>
-                <span class="project-status completed">● Completado</span>
+                <span class="project-status completed">● <?php echo t('wk_completed'); ?></span>
             </div>
             
-            <h3 class="card-work-title">Portafolio Personal Minimalista</h3>
+            <h3 class="card-work-title"><?php echo t('wk_p3_title'); ?></h3>
             <p class="card-work-desc">
-                Este sitio web. Diseñado con arquitectura modular PHP, CSS Grid en formato Bento y estética editorial orientada a desarrolladores.
+                <?php echo t('wk_p3_desc'); ?>
             </p>
             
             <div class="card-work-footer">
@@ -115,12 +115,12 @@ include 'includes/header.php';
         <article class="work-card">
             <div class="card-top-meta">
                 <span class="work-cat">04 / UTILITY</span>
-                <span class="project-status planned">○ Planeado</span>
+                <span class="project-status planned">○ <?php echo t('wk_planned'); ?></span>
             </div>
             
-            <h3 class="card-work-title">Lector de CDs y Colección Musical</h3>
+            <h3 class="card-work-title"><?php echo t('wk_p4_title'); ?></h3>
             <p class="card-work-desc">
-                API local en PHP para catálogo de álbumes en formato CD, vinculada con la sección CD Archive del portafolio.
+                <?php echo t('wk_p4_desc'); ?>
             </p>
             
             <div class="card-work-footer">

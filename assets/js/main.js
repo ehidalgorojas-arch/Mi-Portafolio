@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const langMenu = document.querySelector('.lang-menu');
+    if (langMenu) {
+        langMenu.querySelector('button').addEventListener('click', (e) => {
+            e.stopPropagation();
+            langMenu.classList.toggle('open');
+        });
+        document.addEventListener('click', () => langMenu.classList.remove('open'));
+    }
+
     // Animación interactiva de la lista de secciones en index
     const sectionLinks = document.querySelectorAll('.index-section-link, .sections-list a');
 

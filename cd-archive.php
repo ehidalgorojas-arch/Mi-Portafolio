@@ -10,33 +10,33 @@ include 'includes/header.php';
     <section class="cd-hero">
         <div class="cd-hero-info">
             <div>
-                <span class="mono-label">personal media index / 2026</span>
-                <h1 class="cd-title">cd archive</h1>
+                <span class="mono-label"><?php echo t('cd_index'); ?></span>
+                <h1 class="cd-title"><?php echo t('nav_cd'); ?></h1>
                 <p class="cd-description">
-                    Physical releases, future pickups, and notes from the shelf.
+                    <?php echo t('cd_desc'); ?>
                 </p>
-                <span class="cd-format-tag">format — compact disc</span>
+                <span class="cd-format-tag"><?php echo t('cd_format'); ?></span>
             </div>
 
             <div class="cd-ledger">
-                <span class="mono-label">archive ledger</span>
+                <span class="mono-label"><?php echo t('cd_ledger'); ?></span>
                 <div class="cd-ledger-counts">
                     <div class="count-item">
                         <span class="count-num">19</span>
-                        <span class="count-lbl">owned</span>
+                        <span class="count-lbl"><?php echo t('cd_owned'); ?></span>
                     </div>
                     <div class="count-item">
                         <span class="count-num">43</span>
-                        <span class="count-lbl">wanted</span>
+                        <span class="count-lbl"><?php echo t('cd_wanted'); ?></span>
                     </div>
                 </div>
-                <a href="#shelf" class="cd-browse-link">browse shelf ↓</a>
+                <a href="#shelf" class="cd-browse-link"><?php echo t('cd_browse'); ?></a>
             </div>
         </div>
 
         <div class="cd-hero-visual">
             <div class="cd-visual-box">
-                <span class="visual-badge-top">● physical media archive</span>
+                <span class="visual-badge-top"><?php echo t('cd_badge_top'); ?></span>
                 
                 <div class="cd-stack">
                     <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" class="stack-img stack-1" alt="Album 1">
@@ -44,7 +44,7 @@ include 'includes/header.php';
                     <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80" class="stack-img stack-3" alt="Album 3">
                 </div>
 
-                <span class="visual-badge-bottom">selected shelf / lamp</span>
+                <span class="visual-badge-bottom"><?php echo t('cd_badge_bottom'); ?></span>
             </div>
         </div>
     </section>
@@ -52,28 +52,28 @@ include 'includes/header.php';
     <!-- Controles & Métricas -->
     <section class="cd-controls-section">
         <div class="cd-search-group">
-            <span class="mono-label">search owned collection</span>
-            <input type="text" placeholder="Artist, album, genre..." class="cd-search-input">
+            <span class="mono-label"><?php echo t('cd_search'); ?></span>
+            <input type="text" placeholder="<?php echo t('cd_search_ph'); ?>" class="cd-search-input">
         </div>
 
         <div class="cd-controls-bar">
             <div class="cd-tabs">
-                <button class="cd-tab active">01 / collection</button>
-                <button class="cd-tab">02 / wishlist</button>
+                <button class="cd-tab active"><?php echo t('cd_tab_collection'); ?></button>
+                <button class="cd-tab"><?php echo t('cd_tab_wishlist'); ?></button>
                 <a href="https://discogs.com" target="_blank" class="cd-tab-link">discogs ↗</a>
             </div>
 
             <div class="cd-metrics">
                 <div class="metric-box">
-                    <span class="mono-label">01 / cataloged</span>
+                    <span class="mono-label"><?php echo t('cd_m1'); ?></span>
                     <span class="metric-value">19</span>
                 </div>
                 <div class="metric-box">
-                    <span class="mono-label">02 / formats</span>
+                    <span class="mono-label"><?php echo t('cd_m2'); ?></span>
                     <span class="metric-value">2</span>
                 </div>
                 <div class="metric-box">
-                    <span class="mono-label">03 / genres</span>
+                    <span class="mono-label"><?php echo t('cd_m3'); ?></span>
                     <span class="metric-value">13</span>
                 </div>
             </div>
@@ -85,9 +85,9 @@ include 'includes/header.php';
         <div class="shelf-header">
             <div>
                 <span class="mono-label">shelf / 01</span>
-                <h2 class="shelf-title">collection</h2>
+                <h2 class="shelf-title"><?php echo t('cd_collection'); ?></h2>
             </div>
-            <p class="shelf-subtitle">Physical releases currently sitting on the shelf.</p>
+            <p class="shelf-subtitle"><?php echo t('cd_shelf_sub'); ?></p>
         </div>
 
         <div class="cd-grid">
@@ -200,7 +200,7 @@ include 'includes/header.php';
 <!-- Modal Popup (Archive Note) -->
 <div id="cdModal" class="cd-modal-overlay" onclick="closeCdModal(event)">
     <div class="cd-modal-card" onclick="event.stopPropagation()">
-        <button class="cd-modal-close" onclick="closeCdModal(event)">close ×</button>
+        <button class="cd-modal-close" onclick="closeCdModal(event)"><?php echo t('cd_close'); ?></button>
         
         <div class="cd-modal-left">
             <img id="modalImg" src="" alt="Album Cover" class="cd-modal-cover">
@@ -208,7 +208,7 @@ include 'includes/header.php';
 
         <div class="cd-modal-right">
             <div>
-                <span class="mono-label">archive note</span>
+                <span class="mono-label"><?php echo t('cd_note'); ?></span>
                 <h2 id="modalTitle" class="cd-modal-title">Afterglow</h2>
                 <p id="modalArtist" class="cd-modal-artist">Lamp</p>
                 <div id="modalRating" class="cd-modal-rating">★★★★☆</div>

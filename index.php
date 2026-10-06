@@ -11,39 +11,39 @@ include 'includes/header.php';
         <span class="card-tag">home</span>
         <h1 class="brand-title">PuruR_In</h1>
         <p class="brand-bio">
-            20-year-old Web Development student and independent developer. I build web tools, user interfaces, and relational software.
+            <?php echo t('home_bio'); ?>
         </p>
 
         <div class="sections-wrapper">
-            <span class="sections-title">sections</span>
+            <span class="sections-title"><?php echo t('sections_title'); ?></span>
             <nav class="sections-links">
                 <a href="index.php" class="active">
-                    <span class="sec-name">index</span>
-                    <span class="sec-desc">— home </span>
+                    <span class="sec-name"><?php echo t('nav_index'); ?></span>
+                    <span class="sec-desc"><?php echo t('desc_home'); ?></span>
                 </a>
                 <a href="profile.php">
-                    <span class="sec-name">profile</span>
-                    <span class="sec-desc">— about </span>
+                    <span class="sec-name"><?php echo t('nav_profile'); ?></span>
+                    <span class="sec-desc"><?php echo t('desc_about'); ?></span>
                 </a>
                 <a href="work.php">
-                    <span class="sec-name">work</span>
-                    <span class="sec-desc">— projects </span>
+                    <span class="sec-name"><?php echo t('nav_work'); ?></span>
+                    <span class="sec-desc"><?php echo t('desc_projects'); ?></span>
                 </a>
                 <a href="toolkit.php">
-                    <span class="sec-name">toolkit</span>
-                    <span class="sec-desc">— stack </span>
+                    <span class="sec-name"><?php echo t('nav_toolkit'); ?></span>
+                    <span class="sec-desc"><?php echo t('desc_stack'); ?></span>
                 </a>
                 <a href="guestbook.php">
-                    <span class="sec-name">guestbook</span>
-                    <span class="sec-desc">— messages </span>
+                    <span class="sec-name"><?php echo t('nav_guestbook'); ?></span>
+                    <span class="sec-desc"><?php echo t('desc_messages'); ?></span>
                 </a>
                 <a href="cd-archive.php">
-                    <span class="sec-name">cd archive</span>
-                    <span class="sec-desc">— collection </span>
+                    <span class="sec-name"><?php echo t('nav_cd'); ?></span>
+                    <span class="sec-desc"><?php echo t('desc_collection'); ?></span>
                 </a>
                 <a href="#socials">
-                    <span class="sec-name">socials</span>
-                    <span class="sec-desc">— links </span>
+                    <span class="sec-name"><?php echo t('sec_socials'); ?></span>
+                    <span class="sec-desc"><?php echo t('desc_links'); ?></span>
                 </a>
             </nav>
         </div>
@@ -63,22 +63,22 @@ include 'includes/header.php';
                     <span class="user-handle">@purur_in</span>
                     <span class="status-badge">dnd</span>
                 </div>
-                <span class="profile-role">DAW Student & Backend Developer</span>
+                <span class="profile-role"><?php echo t('profile_role'); ?></span>
             </div>
         </div>
 
         <div class="profile-body-bento">
             <p>
-                Focused on business logic using Java and PHP, relational database design with MySQL (queries, triggers, and stored procedures), and version control with Git.
+                <?php echo t('profile_body1'); ?>
             </p>
             <p>
-                (For now.)
+                <?php echo t('profile_body2'); ?>
             </p>
         </div>
 
         <div class="profile-footer-bento">
-            <span>📍 Spain</span>
-            <span>📅 Member since 2026</span>
+            <span><?php echo t('profile_location'); ?></span>
+            <span><?php echo t('profile_member'); ?></span>
             <span>⚡ VS / Eclipse </span>
         </div>
     </article>
@@ -87,17 +87,17 @@ include 'includes/header.php';
     <article class="bento-card col-12 spotify-bento-card">
         <div id="spotify-widget" class="spotify-card quiet">
             <div class="spotify-cover-quiet">
-                <span>spotify<br>quiet</span>
+                <span>spotify<br><?php echo t('spotify_quiet'); ?></span>
             </div>
             <div class="spotify-content">
                 <div class="spotify-header">
-                    <span class="spotify-badge muted">● live on spotify</span>
+                    <span class="spotify-badge muted"><?php echo t('spotify_live'); ?></span>
                     <a href="https://spotify.com" target="_blank" class="spotify-link-icon">↗</a>
                 </div>
                 
-                <h3 class="spotify-title">not listening</h3>
-                <p class="spotify-artist">nothing is playing</p>
-                <p class="spotify-subtext">spotify activity will appear here</p>
+                <h3 class="spotify-title"><?php echo t('spotify_title'); ?></h3>
+                <p class="spotify-artist"><?php echo t('spotify_artist'); ?></p>
+                <p class="spotify-subtext"><?php echo t('spotify_sub'); ?></p>
 
                 <div class="spotify-timeline">
                     <div class="spotify-line"></div>
@@ -113,11 +113,11 @@ include 'includes/header.php';
     <!-- Módulo Central: Public Development Log / GitHub (12 Columnas) -->
     <article class="bento-card col-12 github-card">
         <div class="card-header-flex">
-            <span class="card-tag">public development log</span>
+            <span class="card-tag"><?php echo t('github_tag'); ?></span>
             <a href="https://github.com" target="_blank" class="github-link">@github ↗</a>
         </div>
 
-        <h2 class="card-title-lg">github contributions</h2>
+        <h2 class="card-title-lg"><?php echo t('github_title'); ?></h2>
 
         <div class="github-graph-container">
             <div class="graph-months">
@@ -143,37 +143,37 @@ include 'includes/header.php';
 
     <!-- Módulo Inferior Izquierda: Core Stack (6 Columnas) -->
     <article class="bento-card col-6">
-        <span class="card-tag">01 / CORE STACK</span>
-        <h3>Tecnologías clave</h3>
+        <span class="card-tag"><?php echo t('core_stack_tag'); ?></span>
+        <h3><?php echo t('core_stack_title'); ?></h3>
         <ul class="stack-list">
-            <li><span class="tech-name">Java & Swing</span> <span class="tech-desc">Desktop Apps</span></li>
-            <li><span class="tech-name">MySQL</span> <span class="tech-desc">Triggers & Procedures</span></li>
-            <li><span class="tech-name">PHP & HTML5</span> <span class="tech-desc">Web backend</span></li>
-            <li><span class="tech-name">Git & VS Code</span> <span class="tech-desc">Control de versiones</span></li>
+            <li><span class="tech-name">Java & Swing</span> <span class="tech-desc"><?php echo t('stack_desktop'); ?></span></li>
+            <li><span class="tech-name">MySQL</span> <span class="tech-desc"><?php echo t('stack_mysql'); ?></span></li>
+            <li><span class="tech-name">PHP & HTML5</span> <span class="tech-desc"><?php echo t('stack_web'); ?></span></li>
+            <li><span class="tech-name">Git & VS Code</span> <span class="tech-desc"><?php echo t('stack_git'); ?></span></li>
         </ul>
     </article>
 
     <!-- Módulo Inferior Derecha: Proyecto Destacado (6 Columnas) -->
     <article class="bento-card col-6">
-        <span class="card-tag">02 / DESTACADO</span>
-        <h3>Federación Deportiva</h3>
+        <span class="card-tag"><?php echo t('featured_tag'); ?></span>
+        <h3><?php echo t('featured_title'); ?></h3>
         <p>
-            Sistema integral con app Java Swing conectada a portal web en PHP/MySQL para gestión de partidos.
+            <?php echo t('featured_text'); ?>
         </p>
         <div class="card-action">
-            <a href="work.php" class="link-arrow">Ver proyectos ↗</a>
+            <a href="work.php" class="link-arrow"><?php echo t('featured_link'); ?></a>
         </div>
     </article>
 
     <!-- Módulo Banner Final: Guestbook (12 Columnas) -->
     <article class="bento-card col-12 guestbook-card">
-        <span class="card-tag">03 / INTERACCIÓN</span>
+        <span class="card-tag"><?php echo t('guest_tag'); ?></span>
         <div class="guestbook-banner">
             <div>
-                <h3>Libro de Visitas</h3>
-                <p>¿Tienes alguna sugerencia o quieres dejar un mensaje público?</p>
+                <h3><?php echo t('guest_title'); ?></h3>
+                <p><?php echo t('guest_text'); ?></p>
             </div>
-            <a href="guestbook.php" class="btn-guestbook">Firmar Guestbook</a>
+            <a href="guestbook.php" class="btn-guestbook"><?php echo t('guest_btn'); ?></a>
         </div>
     </article>
 

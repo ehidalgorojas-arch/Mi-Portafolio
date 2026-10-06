@@ -10,10 +10,10 @@ include 'includes/header.php';
     <header class="toolkit-header">
         <div>
             <span class="mono-label">toolkit / 03</span>
-            <h1 class="toolkit-title">stack & herramientas</h1>
+            <h1 class="toolkit-title"><?php echo t('tk_title'); ?></h1>
         </div>
         <p class="toolkit-description">
-            El conjunto de lenguajes, entornos, bases de datos y herramientas de desarrollo que utilizo en mi día a día para construir aplicaciones.
+            <?php echo t('tk_desc'); ?>
         </p>
     </header>
 
@@ -23,35 +23,35 @@ include 'includes/header.php';
         <!-- Módulo 1: Lenguajes & Backend (6 Columnas) -->
         <article class="toolkit-card toolkit-col-6">
             <span class="mono-label">01 / CORE LANGUAGES</span>
-            <h3>Lenguajes y Backend</h3>
-            <p class="toolkit-card-sub">Fundamentos de lógica, desarrollo web y programación orientada a objetos.</p>
+            <h3><?php echo t('tk_c1_title'); ?></h3>
+            <p class="toolkit-card-sub"><?php echo t('tk_c1_sub'); ?></p>
 
             <ul class="toolkit-list">
                 <li class="toolkit-item">
                     <div class="item-info">
                         <span class="tech-title">Java 17 / 21</span>
-                        <span class="tech-sub">POO, Swing, Estructuras de Datos, JDBC</span>
+                        <span class="tech-sub"><?php echo t('tk_java'); ?></span>
                     </div>
-                    <span class="skill-badge primary">Principal</span>
+                    <span class="skill-badge primary"><?php echo t('tk_primary'); ?></span>
                 </li>
                 <li class="toolkit-item">
                     <div class="item-info">
                         <span class="tech-title">PHP 8.x</span>
-                        <span class="tech-sub">Desarrollo backend, PDO, Arquitectura MVC</span>
+                        <span class="tech-sub"><?php echo t('tk_php'); ?></span>
                     </div>
-                    <span class="skill-badge primary">Principal</span>
+                    <span class="skill-badge primary"><?php echo t('tk_primary'); ?></span>
                 </li>
                 <li class="toolkit-item">
                     <div class="item-info">
                         <span class="tech-title">SQL (MySQL)</span>
-                        <span class="tech-sub">Consultas complejas, Joins, Triggers, Vistas</span>
+                        <span class="tech-sub"><?php echo t('tk_sql'); ?></span>
                     </div>
-                    <span class="skill-badge primary">Principal</span>
+                    <span class="skill-badge primary"><?php echo t('tk_primary'); ?></span>
                 </li>
                 <li class="toolkit-item">
                     <div class="item-info">
                         <span class="tech-title">HTML5 & CSS3</span>
-                        <span class="tech-sub">Layouts modernos, CSS Grid, Flexbox, UI Minimalista</span>
+                        <span class="tech-sub"><?php echo t('tk_html'); ?></span>
                     </div>
                     <span class="skill-badge secondary">Frontend</span>
                 </li>
@@ -61,37 +61,37 @@ include 'includes/header.php';
         <!-- Módulo 2: Entorno & Herramientas de Desarrollo (6 Columnas) -->
         <article class="toolkit-card toolkit-col-6">
             <span class="mono-label">02 / DEV ENVIRONMENT</span>
-            <h3>Entorno & Herramientas</h3>
-            <p class="toolkit-card-sub">Software y utilidades para el flujo de trabajo diario.</p>
+            <h3><?php echo t('tk_c2_title'); ?></h3>
+            <p class="toolkit-card-sub"><?php echo t('tk_c2_sub'); ?></p>
 
             <ul class="toolkit-list">
                 <li class="toolkit-item">
                     <div class="item-info">
                         <span class="tech-title">VS Code & NetBeans / IntelliJ</span>
-                        <span class="tech-sub">IDEs principales para desarrollo Web y Java</span>
+                        <span class="tech-sub"><?php echo t('tk_ide'); ?></span>
                     </div>
                     <span class="skill-badge tag">IDE</span>
                 </li>
                 <li class="toolkit-item">
                     <div class="item-info">
                         <span class="tech-title">Git & GitHub</span>
-                        <span class="tech-sub">Control de versiones, flujo de ramas, Commits atómicos</span>
+                        <span class="tech-sub"><?php echo t('tk_git'); ?></span>
                     </div>
                     <span class="skill-badge tag">VCS</span>
                 </li>
                 <li class="toolkit-item">
                     <div class="item-info">
                         <span class="tech-title">MySQL Workbench</span>
-                        <span class="tech-sub">Modelado E/R, administración de esquemas BDD</span>
+                        <span class="tech-sub"><?php echo t('tk_wb'); ?></span>
                     </div>
-                    <span class="skill-badge tag">Database</span>
+                    <span class="skill-badge tag"><?php echo t('tk_database'); ?></span>
                 </li>
                 <li class="toolkit-item">
                     <div class="item-info">
                         <span class="tech-title">XAMPP / Apache</span>
-                        <span class="tech-sub">Servidor local y entorno de pruebas PHP</span>
+                        <span class="tech-sub"><?php echo t('tk_xampp'); ?></span>
                     </div>
-                    <span class="skill-badge tag">Server</span>
+                    <span class="skill-badge tag"><?php echo t('tk_server'); ?></span>
                 </li>
             </ul>
         </article>
@@ -99,13 +99,13 @@ include 'includes/header.php';
         <!-- Módulo 3: Sistemas & Filosofía (4 Columnas) -->
         <article class="toolkit-card toolkit-col-4">
             <span class="mono-label">03 / OS & TERMINAL</span>
-            <h3>Sistemas Operativos</h3>
+            <h3><?php echo t('tk_c3_title'); ?></h3>
             <ul class="toolkit-simple-list">
                 <li>
-                    <strong>Windows 11:</strong> Entorno principal de desarrollo y suite DAW.
+                    <strong>Windows 11:</strong> <?php echo t('tk_win'); ?>
                 </li>
                 <li>
-                    <strong>Linux (Debian / WSL):</strong> Terminal Bash, comandos de sistema y scripts.
+                    <strong>Linux (Debian / WSL):</strong> <?php echo t('tk_linux'); ?>
                 </li>
             </ul>
         </article>
@@ -113,22 +113,22 @@ include 'includes/header.php';
         <!-- Módulo 4: Buenas Prácticas (4 Columnas) -->
         <article class="toolkit-card toolkit-col-4">
             <span class="mono-label">04 / PRACTICES</span>
-            <h3>Principios de Código</h3>
+            <h3><?php echo t('tk_c4_title'); ?></h3>
             <ul class="toolkit-simple-list">
-                <li>Normalización de Bases de Datos (1FN, 2FN, 3FN).</li>
-                <li>Estructuración limpia de carpetas y archivos PHP.</li>
-                <li>Comentarios descriptivos y documentación de código.</li>
+                <li><?php echo t('tk_c4_1'); ?></li>
+                <li><?php echo t('tk_c4_2'); ?></li>
+                <li><?php echo t('tk_c4_3'); ?></li>
             </ul>
         </article>
 
         <!-- Módulo 5: En Aprendizaje / Futuro (4 Columnas) -->
         <article class="toolkit-card toolkit-col-4">
             <span class="mono-label">05 / LEARNING NEXT</span>
-            <h3>Explorando actualmente</h3>
+            <h3><?php echo t('tk_c5_title'); ?></h3>
             <ul class="toolkit-simple-list">
-                <li>Patrones de diseño en Java (DAO, Singleton).</li>
-                <li>Seguridad web básica (prevención SQLi y XSS).</li>
-                <li>Despliegue en VPS Linux con Apache/Nginx.</li>
+                <li><?php echo t('tk_c5_1'); ?></li>
+                <li><?php echo t('tk_c5_2'); ?></li>
+                <li><?php echo t('tk_c5_3'); ?></li>
             </ul>
         </article>
 

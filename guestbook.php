@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/lang.php';
 $pageTitle = "Guestbook";
 $currentPage = "guestbook";
 
@@ -24,10 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = trim($_POST['message'] ?? '');
 
     if (empty($name)) {
-        $errors[] = "Por favor, introduce tu nombre o alias.";
+        $errors[] = t('gb_err_name');
     }
     if (empty($message)) {
-        $errors[] = "El mensaje no puede estar vacío.";
+        $errors[] = t('gb_err_msg');
     }
 
     if (empty($errors)) {
@@ -62,10 +63,10 @@ include 'includes/header.php';
     <header class="guestbook-header">
         <div>
             <span class="mono-label">guestbook / 04</span>
-            <h1 class="guestbook-title">libro de visitas</h1>
+            <h1 class="guestbook-title"><?php echo t('gb_title'); ?></h1>
         </div>
         <p class="guestbook-description">
-            Deja un mensaje, un saludo, tu feedback sobre algún proyecto o la URL de tu portafolio. ¡Gracias por pasar por aquí!
+            <?php echo t('gb_desc'); ?>
         </p>
     </header>
 
@@ -73,12 +74,12 @@ include 'includes/header.php';
 
         <!-- Columna Izquierda: Formulario de Firma (4 Columnas) -->
         <aside class="guestbook-form-card">
-            <span class="mono-label">01 / SIGN THE BOOK</span>
-            <h3>Firmar Guestbook</h3>
+            <span class="mono-label"><?php echo t('gb_sign_tag'); ?></span>
+            <h3><?php echo t('guest_btn'); ?></h3>
 
             <?php if ($submitted): ?>
                 <div class="gb-alert success">
-                    ✓ ¡Mensaje publicado con éxito!
+                    ✓ <?php echo t('gb_success'); ?>
                 </div>
             <?php endif; ?>
 
@@ -92,34 +93,34 @@ include 'includes/header.php';
 
             <form action="guestbook.php" method="POST" class="gb-form">
                 <div class="form-group">
-                    <label for="name" class="form-label">Nombre / Alias <span class="required">*</span></label>
-                    <input type="text" id="name" name="name" class="form-input" placeholder="ej. CarlosDev" required>
+                    <label for="name" class="form-label"><?php echo t('gb_name'); ?> <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="<?php echo t('gb_name_ph'); ?>" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="handle" class="form-label">Sitio Web / GitHub / Twitter (Opcional)</label>
-                    <input type="text" id="handle" name="handle" class="form-input" placeholder="ej. @carlos_dev">
+                    <label for="handle" class="form-label"><?php echo t('gb_handle'); ?></label>
+                    <input type="text" id="handle" name="handle" class="form-input" placeholder="<?php echo t('gb_handle_ph'); ?>">
                 </div>
 
                 <div class="form-group">
-                    <label for="message" class="form-label">Mensaje <span class="required">*</span></label>
-                    <textarea id="message" name="message" class="form-textarea" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    <label for="message" class="form-label"><?php echo t('gb_message'); ?> <span class="required">*</span></label>
+                    <textarea id="message" name="message" class="form-textarea" rows="4" placeholder="<?php echo t('gb_message_ph'); ?>" required></textarea>
                 </div>
 
-                <button type="submit" class="gb-submit-btn">Publicar firma ↗</button>
+                <button type="submit" class="gb-submit-btn"><?php echo t('gb_publish'); ?></button>
             </form>
         </aside>
 
         <!-- Columna Derecha: Lista de Firmas Públicas (8 Columnas) -->
         <main class="guestbook-entries-list">
             <div class="entries-header">
-                <span class="mono-label">02 / PUBLIC MESSAGES</span>
-                <span class="entries-count"><?php echo count($entries); ?> firmas</span>
+                <span class="mono-label"><?php echo t('gb_public_tag'); ?></span>
+                <span class="entries-count"><?php echo count($entries); ?> <?php echo t('gb_signatures'); ?></span>
             </div>
 
             <?php if (empty($entries)): ?>
                 <div class="gb-empty-state">
-                    <p>Aún no hay firmas en el libro de visitas. ¡Sé el primero en dejar un mensaje!</p>
+                    <p><?php echo t('gb_empty'); ?></p>
                 </div>
             <?php else: ?>
                 <div class="gb-cards-wrapper">
