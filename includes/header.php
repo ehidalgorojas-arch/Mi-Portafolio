@@ -38,7 +38,7 @@ $pageTitle = $pageTitle ?? 'Portafolio';
             </nav>
 
             <div class="header-status lang-menu">
-                <img src="assets/img/idioma.jpg" alt="Idioma" class="lang-icon">
+                <img src="assets/img/idioma.png" alt="Idioma" class="lang-icon">
                 <button class="status-text" type="button"><?php echo t('lang_label'); ?>: <?php echo strtoupper($lang); ?> ▾</button>
                 <ul class="lang-options">
                     <li><a href="?lang=es">Español</a></li>

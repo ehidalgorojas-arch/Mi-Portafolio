@@ -721,7 +721,7 @@ body {
 
 .background-columns p {
     font-size: 0.92rem;
-    color: #444444;
+    color: var(--text-main);
     line-height: 1.65;
 }
 
