@@ -2,6 +2,8 @@ async function updateSpotifyWidget() {
     const spotifyWidget = document.getElementById('spotify-widget');
     if (!spotifyWidget) return;
 
+    spotifyWidget.classList.add('loading');
+
     try {
         const response = await fetch('api/spotify.php');
         const data = await response.json();
@@ -25,7 +27,7 @@ async function updateSpotifyWidget() {
             spotifyWidget.innerHTML = `
                 <div class="spotify-card quiet">
                     <div class="spotify-cover-quiet">
-                        <span>spotify quiet</span>
+                        <span>spotify<br>quiet</span>
                     </div>
                     <div class="spotify-info">
                         <span class="spotify-badge muted">● live on spotify</span>
@@ -37,11 +39,12 @@ async function updateSpotifyWidget() {
             `;
         }
     } catch (error) {
-        console.error('Error al consultar la API de Spotify:', error);
+        console.error('Error fetching Spotify data:', error);
+    } finally {
+        spotifyWidget.classList.remove('loading');
     }
 }
 
-// Ejecutar al cargar y actualizar cada 12 segundos
 document.addEventListener('DOMContentLoaded', () => {
     updateSpotifyWidget();
     setInterval(updateSpotifyWidget, 12000);

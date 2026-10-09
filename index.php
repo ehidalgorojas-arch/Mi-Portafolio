@@ -2,6 +2,7 @@
 $pageTitle = "Inicio";
 $currentPage = "index";
 include 'includes/header.php';
+include 'includes/icon_helper.php';
 ?>
 
 <div class="bento-container">
@@ -77,9 +78,9 @@ include 'includes/header.php';
         </div>
 
         <div class="profile-footer-bento">
-            <span><?php echo t('profile_location'); ?></span>
-            <span><?php echo t('profile_member'); ?></span>
-            <span>⚡ VS / Eclipse </span>
+            <span><?php echo process_icons_in_text(t('profile_location')); ?></span>
+            <span><?php echo process_icons_in_text(t('profile_member')); ?></span>
+            <span><?php echo process_icons_in_text('⚡ VS / Eclipse'); ?></span>
         </div>
     </article>
 

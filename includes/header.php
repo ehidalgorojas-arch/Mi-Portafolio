@@ -16,11 +16,14 @@ $pageTitle = $pageTitle ?? 'Portafolio';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css" integrity="sha512-9uX65/EOBCZ7wLvq1SGhuP37a+RPTGbJ5NJPk7P7ShcFMw6KjundLND3nW0LSWzjmFSaIral6l+eCwycPPtNuA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <!-- Estilos globales CSS -->
     <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo time(); ?>">
 </head>
 
-<body>
+<body data-page="<?php echo $currentPage; ?>">
     <div class="site-container">
         <header class="site-header">
             <a href="index.php" class="site-brand">
@@ -38,13 +41,17 @@ $pageTitle = $pageTitle ?? 'Portafolio';
             </nav>
 
             <div class="header-status lang-menu">
-                <img src="assets/img/idioma.png" alt="Idioma" class="lang-icon">
+                <i class="fas fa-globe lang-icon"></i>
                 <button class="status-text" type="button"><?php echo t('lang_label'); ?>: <?php echo strtoupper($lang); ?> ▾</button>
                 <ul class="lang-options">
                     <li><a href="?lang=es">Español</a></li>
                     <li><a href="?lang=en">English</a></li>
                 </ul>
             </div>
+
+            <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
         </header>
 
         <main class="site-content">

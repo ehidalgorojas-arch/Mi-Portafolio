@@ -22,8 +22,8 @@ return [
     'profile_role' => 'Estudiante de DAW y desarrollador Backend',
     'profile_body1' => 'Enfocado en la lógica de negocio con Java y PHP, diseño de bases de datos relacionales con MySQL (consultas, triggers y procedimientos almacenados) y control de versiones con Git.',
     'profile_body2' => '(Por ahora.)',
-    'profile_location' => '📍 España',
-    'profile_member' => '📅 Miembro desde 2026',
+    'profile_location' => 'España',
+    'profile_member' => ' Miembro desde 2026',
 
     'spotify_quiet' => 'en silencio',
     'spotify_live' => '● en vivo en spotify',

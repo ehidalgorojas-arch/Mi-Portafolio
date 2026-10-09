@@ -22,8 +22,8 @@ return [
     'profile_role' => 'DAW Student & Backend Developer',
     'profile_body1' => 'Focused on business logic using Java and PHP, relational database design with MySQL (queries, triggers, and stored procedures), and version control with Git.',
     'profile_body2' => '(For now.)',
-    'profile_location' => '📍 Spain',
-    'profile_member' => '📅 Member since 2026',
+    'profile_location' => 'Spain',
+    'profile_member' => 'Member since 2026',
 
     'spotify_quiet' => 'quiet',
     'spotify_live' => '● live on spotify',
