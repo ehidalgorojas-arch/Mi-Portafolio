@@ -48,52 +48,10 @@ include 'includes/header.php';
     <!-- Rejilla de Proyectos Secundarios / Módulos -->
     <div class="work-grid">
 
-        <!-- Proyecto 1 -->
+        <!-- Proyecto 3 - COMPLETADO -->
         <article class="work-card">
             <div class="card-top-meta">
-                <span class="work-cat">01 / BACKEND & BDD</span>
-                <span class="project-status completed">● <?php echo t('wk_completed'); ?></span>
-            </div>
-            
-            <h3 class="card-work-title"><?php echo t('wk_p1_title'); ?></h3>
-            <p class="card-work-desc">
-                <?php echo t('wk_p1_desc'); ?>
-            </p>
-            
-            <div class="card-work-footer">
-                <div class="work-tags-list">
-                    <span class="tag-item">MySQL</span>
-                    <span class="tag-item">SQL Workbench</span>
-                </div>
-                <a href="https://github.com" target="_blank" class="work-link-icon">↗</a>
-            </div>
-        </article>
-
-        <!-- Proyecto 2 -->
-        <article class="work-card">
-            <div class="card-top-meta">
-                <span class="work-cat">02 / JAVA DESKTOP</span>
-                <span class="project-status in-progress">◐ <?php echo t('wk_inprogress'); ?></span>
-            </div>
-            
-            <h3 class="card-work-title"><?php echo t('wk_p2_title'); ?></h3>
-            <p class="card-work-desc">
-                <?php echo t('wk_p2_desc'); ?>
-            </p>
-            
-            <div class="card-work-footer">
-                <div class="work-tags-list">
-                    <span class="tag-item">Java 17</span>
-                    <span class="tag-item">IO / Files API</span>
-                </div>
-                <a href="https://github.com" target="_blank" class="work-link-icon">↗</a>
-            </div>
-        </article>
-
-        <!-- Proyecto 3 -->
-        <article class="work-card">
-            <div class="card-top-meta">
-                <span class="work-cat">03 / WEB INTERFACE</span>
+                <span class="work-cat">01 / WEB INTERFACE</span>
                 <span class="project-status completed">● <?php echo t('wk_completed'); ?></span>
             </div>
             
@@ -111,11 +69,53 @@ include 'includes/header.php';
             </div>
         </article>
 
-        <!-- Proyecto 4 -->
+        <!-- Proyecto 1 - EN DESARROLLO -->
         <article class="work-card">
             <div class="card-top-meta">
-                <span class="work-cat">04 / UTILITY</span>
-                <span class="project-status planned">○ <?php echo t('wk_planned'); ?></span>
+                <span class="work-cat">02 / JAVA DESKTOP</span>
+                <span class="project-status in-progress">◐ <?php echo t('wk_inprogress'); ?></span>
+            </div>
+            
+            <h3 class="card-work-title"><?php echo t('wk_p1_title'); ?></h3>
+            <p class="card-work-desc">
+                <?php echo t('wk_p1_desc'); ?>
+            </p>
+            
+            <div class="card-work-footer">
+                <div class="work-tags-list">
+                    <span class="tag-item">Java 17</span>
+                    <span class="tag-item">Swing GUI</span>
+                </div>
+                <a href="https://github.com" target="_blank" class="work-link-icon">↗</a>
+            </div>
+        </article>
+
+        <!-- Proyecto 2 - EN DESARROLLO -->
+        <article class="work-card">
+            <div class="card-top-meta">
+                <span class="work-cat">03 / AI & AUTOMATION</span>
+                <span class="project-status in-progress">◐ <?php echo t('wk_inprogress'); ?></span>
+            </div>
+            
+            <h3 class="card-work-title"><?php echo t('wk_p2_title'); ?></h3>
+            <p class="card-work-desc">
+                <?php echo t('wk_p2_desc'); ?>
+            </p>
+            
+            <div class="card-work-footer">
+                <div class="work-tags-list">
+                    <span class="tag-item">Python</span>
+                    <span class="tag-item">AI / Text Processing</span>
+                </div>
+                <a href="https://github.com" target="_blank" class="work-link-icon">↗</a>
+            </div>
+        </article>
+
+        <!-- Proyecto 4 - COMPLETADO -->
+        <article class="work-card">
+            <div class="card-top-meta">
+                <span class="work-cat">04 / MUSIC LIBRARY</span>
+                <span class="project-status completed">● <?php echo t('wk_completed'); ?></span>
             </div>
             
             <h3 class="card-work-title"><?php echo t('wk_p4_title'); ?></h3>
@@ -125,10 +125,11 @@ include 'includes/header.php';
             
             <div class="card-work-footer">
                 <div class="work-tags-list">
-                    <span class="tag-item">PHP API</span>
-                    <span class="tag-item">JSON DB</span>
+                    <span class="tag-item">PHP Backend</span>
+                    <span class="tag-item">Spotify API</span>
+                    <span class="tag-item">Filtrado Dinámico</span>
                 </div>
-                <a href="https://github.com" target="_blank" class="work-link-icon">↗</a>
+                <a href="/Mi-Portafolio/cd-archive.php" class="work-link-icon">↗</a>
             </div>
         </article>
 

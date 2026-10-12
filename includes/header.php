@@ -21,11 +21,12 @@ $pageTitle = $pageTitle ?? 'Portafolio';
 
     <!-- Estilos globales CSS -->
     <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo time(); ?>">
+    <script src="assets/js/theme.js"></script>
 </head>
 
 <body data-page="<?php echo $currentPage; ?>">
-    <div class="site-container">
-        <header class="site-header">
+    <header class="site-header">
+        <div class="header-inner">
             <a href="index.php" class="site-brand">
                 <span class="brand-dot"></span>
                 <span class="brand-name">home</span>
@@ -40,18 +41,22 @@ $pageTitle = $pageTitle ?? 'Portafolio';
                 <a href="cd-archive.php" class="<?php echo ($currentPage == 'cd-archive') ? 'active' : ''; ?>"><?php echo t('nav_cd'); ?></a>
             </nav>
 
-            <div class="header-status lang-menu">
-                <i class="fas fa-globe lang-icon"></i>
-                <button class="status-text" type="button"><?php echo t('lang_label'); ?>: <?php echo strtoupper($lang); ?> ▾</button>
-                <ul class="lang-options">
-                    <li><a href="?lang=es">Español</a></li>
-                    <li><a href="?lang=en">English</a></li>
-                </ul>
+            <div class="header-status">
+                <div class="lang-menu">
+                    <img src="assets/img/idioma.png" alt="Idioma" class="lang-icon">
+                    <button class="status-text" type="button"><?php echo t('lang_label'); ?>: <?php echo strtoupper($lang); ?> ▾</button>
+                    <ul class="lang-options">
+                        <li><a href="?lang=es">Español</a></li>
+                        <li><a href="?lang=en">English</a></li>
+                    </ul>
+                </div>
+
+                <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
             </div>
+        </div>
+    </header>
 
-            <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
-                <i class="fas fa-moon"></i>
-            </button>
-        </header>
-
+    <div class="site-container">
         <main class="site-content">

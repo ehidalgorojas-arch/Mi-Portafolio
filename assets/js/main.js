@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==================== SCROLL ANIMATIONS ==================== */
+    function initPage() {
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
@@ -70,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    const animateElements = document.querySelectorAll('.bento-card, .work-card, .toolkit-card, .guestbook-form-card, .cd-card');
+    const animateElements = document.querySelectorAll('.bento-card, .work-card, .toolkit-card, .guestbook-form-card');
     animateElements.forEach((el, index) => {
         el.classList.add('fade-in-up');
         el.style.animationDelay = `${index * 50}ms`;
@@ -115,9 +116,14 @@ document.addEventListener('DOMContentLoaded', () => {
             breadcrumb.innerHTML = `
                 <a href="index.php"><i class="fas fa-home" style="margin-right: 0.3rem;"></i>home</a>
                 <span class="separator">/</span>
-                <span class="current">${pageTitles[currentPageData] || currentPageData}</span>
+                <span class="current">${currentPageData === 'cd-archive' ? pageTitle.textContent : (pageTitles[currentPageData] || currentPageData)}</span>
             `;
             mainContent.insertBefore(breadcrumb, mainContent.firstChild);
         }
     }
+    }
+
+    // nav.js la vuelve a llamar tras cambiar el contenido sin recargar
+    window.initPage = initPage;
+    initPage();
 });

@@ -1,20 +1,48 @@
 <?php
-$pageTitle = "CD Archive";
+require_once __DIR__ . '/includes/lang.php';
+$pageTitle = ($lang ?? 'es') === 'en' ? 'My Music' : 'Mi Música';
 $currentPage = "cd-archive";
 include 'includes/header.php';
+
+$data = json_decode(file_get_contents(__DIR__ . '/data/spotify.json'), true);
+$tracks = $data['tracks'] ?? [];
+$playlistUrl = $data['playlist_url'] ?? '#';
+
+// Orden por popularidad; conteo de géneros y artistas reales
+usort($tracks, fn($a, $b) => $b['popularity'] <=> $a['popularity']);
+
+$genreCounts = [];
+$artists = [];
+foreach ($tracks as $t) {
+    foreach ($t['genres'] as $g) {
+        $genreCounts[$g] = ($genreCounts[$g] ?? 0) + 1;
+    }
+    foreach (explode(', ', $t['artist']) as $a) {
+        $artists[$a] = true;
+    }
+}
+arsort($genreCounts);
+
+// Portadas distintas para el hero
+$heroImages = [];
+foreach ($tracks as $t) {
+    if ($t['image'] && !in_array($t['image'], array_column($heroImages, 'image'), true)) {
+        $heroImages[] = $t;
+    }
+    if (count($heroImages) === 3) break;
+}
+
+$placeholder = "data:image/svg+xml;utf8," . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f2937"/><text x="50" y="58" font-size="40" text-anchor="middle" fill="#6b7280">♪</text></svg>');
 ?>
 
 <div class="cd-container">
 
-    <!-- Hero Asimétrico -->
     <section class="cd-hero">
         <div class="cd-hero-info">
             <div>
                 <span class="mono-label"><?php echo t('cd_index'); ?></span>
                 <h1 class="cd-title"><?php echo t('nav_cd'); ?></h1>
-                <p class="cd-description">
-                    <?php echo t('cd_desc'); ?>
-                </p>
+                <p class="cd-description"><?php echo t('cd_desc'); ?></p>
                 <span class="cd-format-tag"><?php echo t('cd_format'); ?></span>
             </div>
 
@@ -22,11 +50,11 @@ include 'includes/header.php';
                 <span class="mono-label"><?php echo t('cd_ledger'); ?></span>
                 <div class="cd-ledger-counts">
                     <div class="count-item">
-                        <span class="count-num">19</span>
+                        <span class="count-num"><?php echo count($tracks); ?></span>
                         <span class="count-lbl"><?php echo t('cd_owned'); ?></span>
                     </div>
                     <div class="count-item">
-                        <span class="count-num">43</span>
+                        <span class="count-num"><?php echo count($artists); ?></span>
                         <span class="count-lbl"><?php echo t('cd_wanted'); ?></span>
                     </div>
                 </div>
@@ -37,50 +65,55 @@ include 'includes/header.php';
         <div class="cd-hero-visual">
             <div class="cd-visual-box">
                 <span class="visual-badge-top"><?php echo t('cd_badge_top'); ?></span>
-                
                 <div class="cd-stack">
-                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" class="stack-img stack-1" alt="Album 1">
-                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80" class="stack-img stack-2" alt="Album 2">
-                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80" class="stack-img stack-3" alt="Album 3">
+                    <?php foreach ($heroImages as $i => $h): ?>
+                    <img src="<?php echo htmlspecialchars($h['image']); ?>" class="stack-img stack-<?php echo $i + 1; ?>"
+                         alt="<?php echo htmlspecialchars($h['album']); ?>" referrerpolicy="no-referrer"
+                         onerror="this.onerror=null;this.src='<?php echo $placeholder; ?>'">
+                    <?php endforeach; ?>
                 </div>
-
                 <span class="visual-badge-bottom"><?php echo t('cd_badge_bottom'); ?></span>
             </div>
         </div>
     </section>
 
-    <!-- Controles & Métricas -->
     <section class="cd-controls-section">
         <div class="cd-search-group">
             <span class="mono-label"><?php echo t('cd_search'); ?></span>
-            <input type="text" placeholder="<?php echo t('cd_search_ph'); ?>" class="cd-search-input">
+            <input type="text" id="cdSearch" placeholder="<?php echo t('cd_search_ph'); ?>" class="cd-search-input">
         </div>
 
         <div class="cd-controls-bar">
             <div class="cd-tabs">
-                <button class="cd-tab active"><?php echo t('cd_tab_collection'); ?></button>
-                <button class="cd-tab"><?php echo t('cd_tab_wishlist'); ?></button>
-                <a href="https://discogs.com" target="_blank" class="cd-tab-link">discogs ↗</a>
+                <button type="button" class="cd-tab active" data-view="all"><?php echo t('cd_tab_collection'); ?></button>
+                <button type="button" class="cd-tab" data-view="genres"><?php echo t('cd_tab_wishlist'); ?></button>
+                <a href="<?php echo htmlspecialchars($playlistUrl); ?>" target="_blank" rel="noopener" class="cd-tab-link">spotify ↗</a>
             </div>
 
             <div class="cd-metrics">
                 <div class="metric-box">
                     <span class="mono-label"><?php echo t('cd_m1'); ?></span>
-                    <span class="metric-value">19</span>
+                    <span class="metric-value"><?php echo count($tracks); ?></span>
                 </div>
                 <div class="metric-box">
                     <span class="mono-label"><?php echo t('cd_m2'); ?></span>
-                    <span class="metric-value">2</span>
+                    <span class="metric-value"><?php echo count($artists); ?></span>
                 </div>
                 <div class="metric-box">
                     <span class="mono-label"><?php echo t('cd_m3'); ?></span>
-                    <span class="metric-value">13</span>
+                    <span class="metric-value"><?php echo count($genreCounts); ?></span>
                 </div>
             </div>
         </div>
+
+        <div class="genre-filter-container" id="genreFilters" hidden>
+            <button type="button" class="genre-filter-btn active" data-genre="">todos (<?php echo count($tracks); ?>)</button>
+            <?php foreach ($genreCounts as $g => $n): ?>
+            <button type="button" class="genre-filter-btn" data-genre="<?php echo htmlspecialchars($g); ?>"><?php echo htmlspecialchars($g); ?> (<?php echo $n; ?>)</button>
+            <?php endforeach; ?>
+        </div>
     </section>
 
-    <!-- Rejilla de Colección -->
     <section id="shelf" class="cd-shelf-section">
         <div class="shelf-header">
             <div>
@@ -90,164 +123,172 @@ include 'includes/header.php';
             <p class="shelf-subtitle"><?php echo t('cd_shelf_sub'); ?></p>
         </div>
 
-        <div class="cd-grid">
-
-            <!-- Disco 1 -->
-            <article class="cd-card" onclick="openCdModal(this)"
-                     data-title="At Komorebi St."
-                     data-artist="Lamp"
-                     data-year="2005"
-                     data-genre="shibuya-kei"
-                     data-price="$$$"
-                     data-rating="5"
-                     data-note="Lamp's third album, released in 2005. Its title refers to komorebi: sunlight filtering through trees."
-                     data-img="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80">
-                <div class="cd-cover-wrapper">
-                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80" class="cd-cover" alt="At Komorebi St.">
-                </div>
-                <div class="cd-card-body">
-                    <h3 class="cd-card-title">At Komorebi St.</h3>
-                    <p class="cd-card-artist">Lamp</p>
-                    <div class="cd-card-meta">
-                        <span>2005</span>
-                        <span>shibuya-kei</span>
-                        <span>$$$</span>
-                    </div>
-                    <p class="cd-card-desc">Lamp's third album, released in 2005. Its title refers to komorebi: sunlight filtering through trees.</p>
-                </div>
-            </article>
-
-            <!-- Disco 2 -->
-            <article class="cd-card" onclick="openCdModal(this)"
-                     data-title="Lamp Phantasma"
-                     data-artist="Lamp"
-                     data-year="2008"
-                     data-genre="shibuya-kei"
-                     data-price="$$$"
-                     data-rating="5"
-                     data-note="Lamp's fourth full-length album, released in 2008. The title plays on illusion, fantasy, dreams, and atmosphere."
-                     data-img="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80">
-                <div class="cd-cover-wrapper">
-                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80" class="cd-cover" alt="Lamp Phantasma">
-                </div>
-                <div class="cd-card-body">
-                    <h3 class="cd-card-title">Lamp Phantasma</h3>
-                    <p class="cd-card-artist">Lamp</p>
-                    <div class="cd-card-meta">
-                        <span>2008</span>
-                        <span>shibuya-kei</span>
-                        <span>$$$</span>
-                    </div>
-                    <p class="cd-card-desc">Lamp's fourth full-length album, released in 2008. The title plays on illusion, fantasy, dreams, and...</p>
-                </div>
-            </article>
-
-            <!-- Disco 3 -->
-            <article class="cd-card" onclick="openCdModal(this)"
-                     data-title="残光 (Afterglow)"
-                     data-artist="Lamp"
-                     data-year="2007"
-                     data-genre="shibuya-kei"
-                     data-price="$$$"
-                     data-rating="4"
-                     data-note="shorter and quieter. this EP was sooooooo good!"
-                     data-img="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80">
-                <div class="cd-cover-wrapper">
-                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80" class="cd-cover" alt="残光">
-                </div>
-                <div class="cd-card-body">
-                    <h3 class="cd-card-title">残光</h3>
-                    <p class="cd-card-artist">Lamp</p>
-                    <div class="cd-card-meta">
-                        <span>2007</span>
-                        <span>shibuya-kei</span>
-                        <span>$$$</span>
-                    </div>
-                    <p class="cd-card-desc">A 2007 compilation EP with six tracks, including 4 AM from Lamp's early demo recordings.</p>
-                </div>
-            </article>
-
-            <!-- Disco 4 -->
-            <article class="cd-card" onclick="openCdModal(this)"
-                     data-title="Soyokaze Apartment Room 201"
-                     data-artist="Lamp"
-                     data-year="2003"
-                     data-genre="shibuya-kei"
-                     data-price="$$$"
-                     data-rating="5"
-                     data-note="Lamp's first album, released in 2003. Soyokaze means breeze, chosen to match the easy-going vibe."
-                     data-img="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=600&q=80">
-                <div class="cd-cover-wrapper">
-                    <img src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=600&q=80" class="cd-cover" alt="Soyokaze Apartment">
-                </div>
-                <div class="cd-card-body">
-                    <h3 class="cd-card-title">Soyokaze Apartment Room 201</h3>
-                    <p class="cd-card-artist">Lamp</p>
-                    <div class="cd-card-meta">
-                        <span>2003</span>
-                        <span>shibuya-kei</span>
-                        <span>$$$</span>
-                    </div>
-                    <p class="cd-card-desc">Lamp's first album, released in 2003. Soyokaze means breeze, chosen to match the easy-going...</p>
-                </div>
-            </article>
-
+        <div class="cd-grid" id="cdGrid"></div>
+        <p id="cdEmpty" class="shelf-subtitle" hidden>—</p>
+        <div class="cd-load-more-wrap">
+            <button type="button" id="cdLoadMore" class="cd-load-more" hidden></button>
         </div>
     </section>
 
 </div>
 
-<!-- Modal Popup (Archive Note) -->
-<div id="cdModal" class="cd-modal-overlay" onclick="closeCdModal(event)">
+<div id="cdModal" class="cd-modal-overlay" onclick="closeCdModal()">
     <div class="cd-modal-card" onclick="event.stopPropagation()">
-        <button class="cd-modal-close" onclick="closeCdModal(event)"><?php echo t('cd_close'); ?></button>
-        
+        <button class="cd-modal-close" onclick="closeCdModal()"><?php echo t('cd_close'); ?></button>
+
         <div class="cd-modal-left">
-            <img id="modalImg" src="" alt="Album Cover" class="cd-modal-cover">
+            <img id="modalImg" src="" alt="" class="cd-modal-cover" referrerpolicy="no-referrer">
         </div>
 
         <div class="cd-modal-right">
             <div>
                 <span class="mono-label"><?php echo t('cd_note'); ?></span>
-                <h2 id="modalTitle" class="cd-modal-title">Afterglow</h2>
-                <p id="modalArtist" class="cd-modal-artist">Lamp</p>
-                <div id="modalRating" class="cd-modal-rating">★★★★☆</div>
+                <h2 id="modalTitle" class="cd-modal-title"></h2>
+                <p id="modalArtist" class="cd-modal-artist"></p>
+                <div id="modalRating" class="cd-modal-rating"></div>
             </div>
 
             <hr class="cd-modal-divider">
 
-            <p id="modalNote" class="cd-modal-note">shorter and quieter. this EP was sooooooo good!</p>
+            <p id="modalNote" class="cd-modal-note"></p>
+            <a id="modalSpotifyLink" href="#" target="_blank" rel="noopener" class="cd-modal-spotify-link">Spotify ↗</a>
         </div>
     </div>
 </div>
 
 <script>
-function openCdModal(card) {
-    const modal = document.getElementById('cdModal');
-    const img = card.getAttribute('data-img');
-    const title = card.getAttribute('data-title');
-    const artist = card.getAttribute('data-artist');
-    const rating = parseInt(card.getAttribute('data-rating') || '5');
-    const note = card.getAttribute('data-note');
+(function () {
+    const PAGE = 20;
+    const PLACEHOLDER = <?php echo json_encode($placeholder); ?>;
+    const LABEL_MORE = <?php echo json_encode(t('cd_load_more')); ?>;
+    const TRACKS = <?php echo json_encode(array_map(fn($t) => [
+        'title' => $t['title'], 'artist' => $t['artist'], 'album' => $t['album'],
+        'genres' => $t['genres'], 'year' => $t['year'], 'pop' => $t['popularity'],
+        'url' => $t['url'], 'img' => $t['image'] ?: '',
+    ], $tracks), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+    TRACKS.forEach(t => {
+        t.hay = (t.title + ' ' + t.artist + ' ' + t.album + ' ' + t.genres.join(' ')).toLowerCase();
+    });
 
-    document.getElementById('modalImg').src = img;
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalArtist').textContent = artist;
-    document.getElementById('modalNote').textContent = note;
+    const grid = document.getElementById('cdGrid');
+    const search = document.getElementById('cdSearch');
+    const genreBox = document.getElementById('genreFilters');
+    const empty = document.getElementById('cdEmpty');
+    const moreBtn = document.getElementById('cdLoadMore');
+    let activeGenre = '';
+    let filtered = TRACKS;
+    let shown = 0;
 
-    let stars = '';
-    for (let i = 1; i <= 5; i++) {
-        stars += (i <= rating) ? '★' : '☆';
+    function cardHTML(t, i) {
+        const el = document.createElement('article');
+        el.className = 'cd-card';
+        el.dataset.i = i;
+        const cover = document.createElement('div');
+        cover.className = 'cd-cover-wrapper';
+        const img = document.createElement('img');
+        img.className = 'cd-cover';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.alt = t.album;
+        img.onerror = () => { img.onerror = null; img.src = PLACEHOLDER; };
+        img.src = t.img || PLACEHOLDER;
+        cover.appendChild(img);
+        const body = document.createElement('div');
+        body.className = 'cd-card-body';
+        const h = document.createElement('h3');
+        h.className = 'cd-card-title';
+        h.textContent = t.title;
+        const a = document.createElement('p');
+        a.className = 'cd-card-artist';
+        a.textContent = t.artist;
+        const meta = document.createElement('div');
+        meta.className = 'cd-card-meta';
+        const y = document.createElement('span');
+        y.textContent = t.year;
+        const g = document.createElement('span');
+        g.textContent = t.genres.length ? t.genres.slice(0, 2).join(', ') : '—';
+        meta.append(y, g);
+        const d = document.createElement('p');
+        d.className = 'cd-card-desc';
+        d.textContent = t.album;
+        body.append(h, a, meta, d);
+        el.append(cover, body);
+        return el;
     }
-    document.getElementById('modalRating').textContent = stars;
 
-    modal.classList.add('active');
+    function renderMore() {
+        const frag = document.createDocumentFragment();
+        const end = Math.min(shown + PAGE, filtered.length);
+        for (let i = shown; i < end; i++) frag.appendChild(cardHTML(filtered[i], i));
+        grid.appendChild(frag);
+        shown = end;
+        const left = filtered.length - shown;
+        moreBtn.hidden = left <= 0;
+        moreBtn.textContent = LABEL_MORE + ' (' + Math.min(PAGE, left) + ')';
+    }
+
+    function apply() {
+        const q = search.value.trim().toLowerCase();
+        filtered = TRACKS.filter(t => (!activeGenre || t.genres.includes(activeGenre)) && (!q || t.hay.includes(q)));
+        grid.textContent = '';
+        shown = 0;
+        empty.hidden = filtered.length !== 0;
+        renderMore();
+    }
+
+    moreBtn.addEventListener('click', renderMore);
+
+    grid.addEventListener('click', e => {
+        const card = e.target.closest('.cd-card');
+        if (card) openCdModal(filtered[card.dataset.i], card.querySelector('img').src);
+    });
+
+    document.querySelectorAll('.cd-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.cd-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const showGenres = tab.dataset.view === 'genres';
+            genreBox.hidden = !showGenres;
+            if (!showGenres) {
+                activeGenre = '';
+                genreBox.querySelectorAll('.genre-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.genre === ''));
+            }
+            apply();
+        });
+    });
+
+    genreBox.addEventListener('click', e => {
+        const btn = e.target.closest('.genre-filter-btn');
+        if (!btn) return;
+        activeGenre = btn.dataset.genre;
+        genreBox.querySelectorAll('.genre-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        apply();
+    });
+
+    let timer;
+    search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(apply, 120); });
+
+    apply();
+})();
+
+function openCdModal(t, imgSrc) {
+    // Reutiliza la portada ya cargada en la tarjeta para abrir sin esperar red
+    document.getElementById('modalImg').src = imgSrc;
+    document.getElementById('modalTitle').textContent = t.title;
+    document.getElementById('modalArtist').textContent = t.artist;
+    document.getElementById('modalNote').textContent = t.album + ' · ' + t.year + (t.genres.length ? ' · ' + t.genres.join(', ') : '');
+    document.getElementById('modalSpotifyLink').href = t.url;
+
+    const rating = Math.max(1, Math.min(5, Math.round(t.pop / 20)));
+    document.getElementById('modalRating').textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+    document.getElementById('cdModal').classList.add('active');
     document.body.style.overflow = 'hidden';
 }
 
-function closeCdModal(event) {
-    const modal = document.getElementById('cdModal');
-    modal.classList.remove('active');
+function closeCdModal() {
+    document.getElementById('cdModal').classList.remove('active');
     document.body.style.overflow = '';
 }
 </script>
