@@ -1,107 +1,98 @@
-// Objeto global para gestionar el tema
+// Objeto global para gestionar el tema claro/oscuro
 window.ThemeManager = {
-    // Aplicar tema inmediatamente (evita parpadeo)
+    // Aplicar tema inmediatamente (evita parpadeo inicial)
     init: function() {
         try {
             const storedTheme = localStorage.getItem('theme') || 'dark';
-            console.log('[Theme] Tema guardado:', storedTheme);
             this.applyTheme(storedTheme);
         } catch (e) {
             console.error('[Theme] Error al aplicar tema inicial:', e);
         }
     },
 
-    // Aplicar el tema al documento
+    // Aplicar el tema al documento HTML
     applyTheme: function(theme) {
         const html = document.documentElement;
         if (theme === 'light') {
             html.setAttribute('data-theme', 'light');
-            console.log('[Theme] Light mode aplicado');
         } else {
             html.removeAttribute('data-theme');
-            console.log('[Theme] Dark mode aplicado');
         }
+        this.updateSwitch(theme);
     },
 
-    // Cambiar tema
+    // Cambiar tema de forma segura
     toggleTheme: function() {
-        const current = localStorage.getItem('theme') || 'dark';
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
         const newTheme = current === 'dark' ? 'light' : 'dark';
-        
-        console.log('[Theme] Toggle: de', current, 'a', newTheme);
-        
-        localStorage.setItem('theme', newTheme);
+
+        try {
+            localStorage.setItem('theme', newTheme);
+        } catch (e) {}
+
         this.applyTheme(newTheme);
-        this.updateIcon(newTheme);
-        
         return newTheme;
     },
 
-    // Actualizar el icono del botón
-    updateIcon: function(theme) {
-        const button = document.getElementById('theme-toggle');
-        if (!button) {
-            console.warn('[Theme] Botón no encontrado para actualizar icono');
-            return;
-        }
-        
-        const icon = button.querySelector('i');
+    // Actualizar estado visual del switch
+    updateSwitch: function(theme) {
+        const toggle = document.getElementById('theme-toggle');
+        if (!toggle) return;
+
+        const isLight = theme === 'light';
+        toggle.setAttribute('aria-checked', isLight ? 'true' : 'false');
+        toggle.classList.toggle('light-active', isLight);
+        toggle.setAttribute('title', isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+        toggle.setAttribute('aria-label', isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+
+        const icon = toggle.querySelector('i');
         if (icon) {
-            icon.classList.remove('fa-sun', 'fa-moon');
-            const newIcon = theme === 'dark' ? 'fa-moon' : 'fa-sun';
-            icon.classList.add(newIcon);
-            console.log('[Theme] Icono actualizado a:', newIcon);
+            icon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
         }
     },
 
-    // Inicializar event listeners
+    // Inicializar listener global único a nivel de documento (delegación permanente)
     setupListeners: function() {
-        const button = document.getElementById('theme-toggle');
-        
-        if (!button) {
-            console.warn('[Theme] Botón de tema no encontrado');
-            return false;
+        if (window.__themeListenerAttached) {
+            const currentTheme = localStorage.getItem('theme') || (document.documentElement.getAttribute('data-theme') || 'dark');
+            this.updateSwitch(currentTheme);
+            return;
         }
-        
-        console.log('[Theme] Botón de tema encontrado, agregando listeners');
-        
-        button.addEventListener('click', (e) => {
+        window.__themeListenerAttached = true;
+
+        // Clic en cualquier parte del switch o de sus elementos hijos
+        document.addEventListener('click', (e) => {
+            const toggle = e.target.closest('#theme-toggle');
+            if (!toggle) return;
+
             e.preventDefault();
-            e.stopPropagation();
-            console.log('[Theme] Click detectado en botón');
-            this.toggleTheme();
+            window.ThemeManager.toggleTheme();
         });
 
-        // Configurar icono inicial
-        const currentTheme = localStorage.getItem('theme') || 'dark';
-        this.updateIcon(currentTheme);
-        
-        return true;
+        // Soporte de accesibilidad por teclado (Enter / Espacio)
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const toggle = e.target.closest('#theme-toggle');
+            if (!toggle) return;
+
+            e.preventDefault();
+            window.ThemeManager.toggleTheme();
+        });
+
+        // Sincronizar estado visual al cargar
+        const currentTheme = localStorage.getItem('theme') || (document.documentElement.getAttribute('data-theme') || 'dark');
+        this.updateSwitch(currentTheme);
     }
 };
 
-// Aplicar tema INMEDIATAMENTE (antes de que se pinte nada)
+// 1. Aplicar tema de inmediato antes de que el navegador renderice
 window.ThemeManager.init();
 
-// Configurar listeners cuando el DOM esté listo
+// 2. Adjuntar listener único
 if (document.readyState === 'loading') {
-    // El DOM aún se está cargando
     document.addEventListener('DOMContentLoaded', () => {
-        console.log('[Theme] DOMContentLoaded detectado');
         window.ThemeManager.setupListeners();
     });
 } else {
-    // El DOM ya está listo (el script se cargó muy tarde)
-    console.log('[Theme] DOM ya está listo, configurando listeners inmediatamente');
     window.ThemeManager.setupListeners();
 }
-
-// Fallback: Si por alguna razón los listeners no se configuran en 2 segundos, intentar de nuevo
-setTimeout(() => {
-    const button = document.getElementById('theme-toggle');
-    if (button && !button.hasAttribute('data-theme-listener-set')) {
-        console.warn('[Theme] Reintentando configurar listeners (fallback)');
-        window.ThemeManager.setupListeners();
-        button.setAttribute('data-theme-listener-set', 'true');
-    }
-}, 2000);

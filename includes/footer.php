@@ -10,9 +10,23 @@
         </footer>
     </div>
     <?php
-    $bgmFiles = glob(__DIR__ . '/../assets/media/*.mp3');
-    if ($bgmFiles):
-        $bgmSrc = 'assets/media/' . rawurlencode(basename($bgmFiles[0]));
+    // Buscar archivos de audio de forma insensible a mayúsculas/minúsculas (Linux hosting)
+    $mediaDir = __DIR__ . '/../assets/media';
+    $bgmSrc = null;
+    if (is_dir($mediaDir)) {
+        $files = scandir($mediaDir);
+        if ($files) {
+            foreach ($files as $f) {
+                if ($f === '.' || $f === '..') continue;
+                $ext = strtolower(pathinfo($f, PATHINFO_EXTENSION));
+                if (in_array($ext, ['mp3', 'ogg', 'wav', 'm4a', 'aac'], true)) {
+                    $bgmSrc = 'assets/media/' . rawurlencode($f);
+                    break;
+                }
+            }
+        }
+    }
+    if ($bgmSrc):
     ?>
     <audio id="bgm" src="<?php echo $bgmSrc; ?>" loop preload="auto"></audio>
     <div class="bgm-player" role="group" aria-label="Música de fondo">

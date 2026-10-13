@@ -42,10 +42,12 @@ include 'includes/icon_helper.php';
                     <span class="sec-name"><?php echo t('nav_cd'); ?></span>
                     <span class="sec-desc"><?php echo t('desc_collection'); ?></span>
                 </a>
+                <?php /* Opción oculta temporalmente para futura implementación
                 <a href="#socials">
                     <span class="sec-name"><?php echo t('sec_socials'); ?></span>
                     <span class="sec-desc"><?php echo t('desc_links'); ?></span>
                 </a>
+                */ ?>
             </nav>
         </div>
     </article>
@@ -115,30 +117,18 @@ include 'includes/icon_helper.php';
     <article class="bento-card col-12 github-card">
         <div class="card-header-flex">
             <span class="card-tag"><?php echo t('github_tag'); ?></span>
-            <a href="https://github.com" target="_blank" class="github-link">@github ↗</a>
+            <a href="https://github.com/ehidalgorojas-arch" target="_blank" class="github-link">@Purur_In ↗</a>
         </div>
 
         <h2 class="card-title-lg"><?php echo t('github_title'); ?></h2>
 
         <div class="github-graph-container">
-            <div class="graph-months">
-                <span>Oct</span><span>Nov</span><span>Dic</span><span>Ene</span>
-                <span>Feb</span><span>Mar</span><span>Abr</span><span>May</span>
-                <span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span>
-            </div>
-            <div class="graph-grid">
-                <?php
-                for ($i = 0; $i < 96; $i++):
-                    $rand = rand(0, 10);
-                    $levelClass = '';
-                    if ($rand > 8) $levelClass = 'lvl-4';
-                    elseif ($rand > 6) $levelClass = 'lvl-3';
-                    elseif ($rand > 4) $levelClass = 'lvl-2';
-                    elseif ($rand > 2) $levelClass = 'lvl-1';
-                ?>
-                    <div class="graph-cell <?php echo $levelClass; ?>"></div>
-                <?php endfor; ?>
-            </div>
+            <a href="https://github.com/ehidalgorojas-arch" target="_blank" rel="noopener" class="github-chart-link" title="Ver contribuciones en GitHub">
+                <img src="https://ghchart.rshah.org/0A7F67/ehidalgorojas-arch" 
+                     alt="Gráfica de contribuciones de @ehidalgorojas-arch en GitHub" 
+                     class="github-chart-img"
+                     loading="lazy">
+            </a>
         </div>
     </article>
 

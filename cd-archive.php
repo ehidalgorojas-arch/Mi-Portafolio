@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/lang.php';
-$pageTitle = ($lang ?? 'es') === 'en' ? 'My Music' : 'Mi Música';
+$pageTitle = ($lang ?? 'es') === 'en' ? 'My Music' : (($lang ?? 'es') === 'ja' ? 'お気に入り音楽' : 'Mi Música');
 $currentPage = "cd-archive";
 include 'includes/header.php';
 
@@ -83,25 +83,38 @@ $placeholder = "data:image/svg+xml;utf8," . rawurlencode('<svg xmlns="http://www
             <input type="text" id="cdSearch" placeholder="<?php echo t('cd_search_ph'); ?>" class="cd-search-input">
         </div>
 
+        <!-- Lector / Selector de Playlist de Spotify -->
+        <div class="cd-playlist-reader">
+            <div class="playlist-reader-header">
+                <span class="mono-label">playlist / spotify url</span>
+                <span class="playlist-reader-hint">Pega el link de una playlist de Spotify para explorar sus canciones con portadas y filtros por género.</span>
+            </div>
+            <form id="playlistForm" class="playlist-form">
+                <input type="url" id="playlistInput" placeholder="https://open.spotify.com/playlist/..." class="playlist-input" aria-label="Enlace de playlist de Spotify">
+                <button type="submit" id="playlistBtn" class="playlist-btn">Cargar Playlist ↗</button>
+            </form>
+            <span id="playlistStatus" class="playlist-status"></span>
+        </div>
+
         <div class="cd-controls-bar">
             <div class="cd-tabs">
                 <button type="button" class="cd-tab active" data-view="all"><?php echo t('cd_tab_collection'); ?></button>
                 <button type="button" class="cd-tab" data-view="genres"><?php echo t('cd_tab_wishlist'); ?></button>
-                <a href="<?php echo htmlspecialchars($playlistUrl); ?>" target="_blank" rel="noopener" class="cd-tab-link">spotify ↗</a>
+                <a href="<?php echo htmlspecialchars($playlistUrl); ?>" target="_blank" rel="noopener" class="cd-tab-link" id="spotifyPlaylistLink">spotify ↗</a>
             </div>
 
             <div class="cd-metrics">
                 <div class="metric-box">
                     <span class="mono-label"><?php echo t('cd_m1'); ?></span>
-                    <span class="metric-value"><?php echo count($tracks); ?></span>
+                    <span class="metric-value" id="metricSongs"><?php echo count($tracks); ?></span>
                 </div>
                 <div class="metric-box">
                     <span class="mono-label"><?php echo t('cd_m2'); ?></span>
-                    <span class="metric-value"><?php echo count($artists); ?></span>
+                    <span class="metric-value" id="metricArtists"><?php echo count($artists); ?></span>
                 </div>
                 <div class="metric-box">
                     <span class="mono-label"><?php echo t('cd_m3'); ?></span>
-                    <span class="metric-value"><?php echo count($genreCounts); ?></span>
+                    <span class="metric-value" id="metricGenres"><?php echo count($genreCounts); ?></span>
                 </div>
             </div>
         </div>
@@ -268,6 +281,96 @@ $placeholder = "data:image/svg+xml;utf8," . rawurlencode('<svg xmlns="http://www
 
     let timer;
     search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(apply, 120); });
+
+    // Lector dinámico de Playlists
+    const playlistForm = document.getElementById('playlistForm');
+    const playlistInput = document.getElementById('playlistInput');
+    const playlistBtn = document.getElementById('playlistBtn');
+    const playlistStatus = document.getElementById('playlistStatus');
+    const metricSongs = document.getElementById('metricSongs');
+    const metricArtists = document.getElementById('metricArtists');
+    const metricGenres = document.getElementById('metricGenres');
+    const spotifyLink = document.getElementById('spotifyPlaylistLink');
+
+    if (playlistForm) {
+        playlistForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = playlistInput.value.trim();
+            if (!url) return;
+
+            playlistBtn.disabled = true;
+            playlistStatus.textContent = 'Cargando canciones de la playlist...';
+            playlistStatus.className = 'playlist-status loading';
+
+            try {
+                const res = await fetch('api/spotify-playlist.php?url=' + encodeURIComponent(url));
+                const data = await res.json();
+
+                if (!data.success) {
+                    playlistStatus.textContent = 'Error: ' + (data.error || 'No se pudo leer la playlist');
+                    playlistStatus.className = 'playlist-status error';
+                    playlistBtn.disabled = false;
+                    return;
+                }
+
+                // Reemplazar tracks actuales con los de la playlist importada
+                TRACKS.length = 0;
+                const artistsSet = new Set();
+                const genresMap = {};
+
+                data.tracks.forEach(t => {
+                    t.hay = (t.title + ' ' + t.artist + ' ' + t.album + ' ' + (t.genres || []).join(' ')).toLowerCase();
+                    TRACKS.push(t);
+                    if (t.artist) {
+                        t.artist.split(', ').forEach(a => artistsSet.add(a.trim()));
+                    }
+                    (t.genres || []).forEach(g => {
+                        genresMap[g] = (genresMap[g] || 0) + 1;
+                    });
+                });
+
+                // Actualizar métricas visuales
+                if (metricSongs) metricSongs.textContent = TRACKS.length;
+                if (metricArtists) metricArtists.textContent = artistsSet.size;
+                if (metricGenres) metricGenres.textContent = Object.keys(genresMap).length;
+                if (spotifyLink) spotifyLink.href = data.playlist_url;
+
+                // Reconstruir botones de géneros si los hay
+                genreBox.innerHTML = `<button type="button" class="genre-filter-btn active" data-genre="">todos (${TRACKS.length})</button>`;
+                Object.entries(genresMap).sort((a,b) => b[1] - a[1]).forEach(([g, n]) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'genre-filter-btn';
+                    btn.dataset.genre = g;
+                    btn.textContent = `${g} (${n})`;
+                    genreBox.appendChild(btn);
+                });
+
+                // Actualizar las portadas del hero stack con las de la nueva playlist
+                const stackImgs = document.querySelectorAll('.cd-stack .stack-img');
+                if (stackImgs.length && data.tracks.length) {
+                    stackImgs.forEach((img, idx) => {
+                        if (data.tracks[idx] && data.tracks[idx].img) {
+                            img.src = data.tracks[idx].img;
+                            img.alt = data.tracks[idx].album || data.tracks[idx].title;
+                        }
+                    });
+                }
+
+                playlistStatus.textContent = `✓ Playlist "${data.playlist_name}" cargada con éxito (${data.track_count} canciones).`;
+                playlistStatus.className = 'playlist-status success';
+                activeGenre = '';
+                search.value = '';
+                apply();
+            } catch (err) {
+                console.error(err);
+                playlistStatus.textContent = 'Error de conexión al cargar la playlist.';
+                playlistStatus.className = 'playlist-status error';
+            } finally {
+                playlistBtn.disabled = false;
+            }
+        });
+    }
 
     apply();
 })();

@@ -1,42 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     /* ==================== THEME TOGGLE ==================== */
-    const themeToggle = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
-    
-    const updateThemeToggle = (theme) => {
-        if (theme === 'light') {
-            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-            themeToggle.setAttribute('title', 'Cambiar a modo oscuro (Dark mode)');
-            themeToggle.setAttribute('aria-label', 'Cambiar a modo oscuro - Click para activar tema oscuro');
-        } else {
-            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-            themeToggle.setAttribute('title', 'Cambiar a modo claro (Light mode)');
-            themeToggle.setAttribute('aria-label', 'Cambiar a modo claro - Click para activar tema claro');
-        }
-    };
-    
-    if (savedTheme === 'light') {
-        htmlElement.setAttribute('data-theme', 'light');
+    if (window.ThemeManager) {
+        window.ThemeManager.setupListeners();
     }
-    updateThemeToggle(savedTheme);
-    
-    // Agregar pulse animation al cargar (para destacar el botón)
-    themeToggle.classList.add('initial-pulse');
-    themeToggle.addEventListener('animationend', () => {
-        themeToggle.classList.remove('initial-pulse');
-    }, { once: true });
-    
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
-        htmlElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeToggle(newTheme);
-    });
 
     /* ==================== LANGUAGE MENU ==================== */
     const langMenu = document.querySelector('.lang-menu');
@@ -53,6 +19,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
+    }
+
+    /* ==================== MOBILE MENU ==================== */
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open', isOpen);
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('open');
+                menuToggle.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
     }
 
     /* ==================== SCROLL ANIMATIONS ==================== */
@@ -116,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
             breadcrumb.innerHTML = `
                 <a href="index.php"><i class="fas fa-home" style="margin-right: 0.3rem;"></i>home</a>
                 <span class="separator">/</span>
-                <span class="current">${currentPageData === 'cd-archive' ? pageTitle.textContent : (pageTitles[currentPageData] || currentPageData)}</span>
+                <span class="current">${pageTitle ? pageTitle.textContent.trim() : (pageTitles[currentPageData] || currentPageData)}</span>
             `;
             mainContent.insertBefore(breadcrumb, mainContent.firstChild);
         }

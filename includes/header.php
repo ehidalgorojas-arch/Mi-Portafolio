@@ -32,7 +32,7 @@ $pageTitle = $pageTitle ?? 'Portafolio';
                 <span class="brand-name">home</span>
             </a>
 
-            <nav class="nav-links">
+            <nav class="nav-links" id="nav-links">
                 <a href="index.php" class="<?php echo ($currentPage == 'index') ? 'active' : ''; ?>"><?php echo t('nav_index'); ?></a>
                 <a href="profile.php" class="<?php echo ($currentPage == 'profile') ? 'active' : ''; ?>"><?php echo t('nav_profile'); ?></a>
                 <a href="work.php" class="<?php echo ($currentPage == 'work') ? 'active' : ''; ?>"><?php echo t('nav_work'); ?></a>
@@ -48,11 +48,20 @@ $pageTitle = $pageTitle ?? 'Portafolio';
                     <ul class="lang-options">
                         <li><a href="?lang=es">Español</a></li>
                         <li><a href="?lang=en">English</a></li>
+                        <li><a href="?lang=ja">日本語</a></li>
                     </ul>
                 </div>
 
-                <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
+                <div class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" tabindex="0" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro">
+                    <span class="theme-switch-thumb">
+                        <i class="fas fa-moon"></i>
+                    </span>
+                </div>
+
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
                 </button>
             </div>
         </div>
